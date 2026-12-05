@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0B7A75">
+<title>Vokabeltrainer Französisch</title>
+<meta name="apple-mobile-web-app-title" content="Vokabeln">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAEKElEQVR4Xu3db2jUdRzA8f2W266dTfxDZWoNKicqPrF/gmEIawRKmRUUqx6ED3oUPRBiEFEPfNSDMIhosCcZEkRFQSCSZQjaowhHaEzcIG213Gxu3lraRc/Kdm2fY9+72/V6Pb7ffX/3uw/v3+93x3FZvmdvA8yk0WGhFMOB4SBOOVAO4pQD5SBOOVAO4pQD5SBOOVAO4pQD5SBOOVAO4pQD5SBOOVAO4pQD5SBOOVAO4pQD5SBOOVAO4pQD5SBOOVAO4pQD5SBOOVAO4pQD5SBOOVAO4pQD5SBOOVAO4pQD5SBOOVAO4pQD5SBOOVAO4pQD5SBOOVAO4pSDkhbV5rHpXNvx0bPPVXHfug+++3H/ySruQC1QDlxzEKccKAdxyoFyEKccKAdxyoFyEKcclFSj361E7TtyeN/nh6Nb8d+Ug3ovx4KTZdnmVas713ZsvHnluhtvWt6av6Gl5brGxsvT06OFy8Pj490HDwxfGq/u66qT00olnX/5tbZcbi4rfnlmYEffO9c8Mt/cvOfeLc9v2bpqyZJ/P0lbLteWy7UvXdba3DSXJZIyHBW1a+OmNx7etbw1P+uqWUM262NSMxwVsqixcf8ju5/ZfPcc18syw/H/cH1T04Enn+7qWDf3l1v90Whwt5JelmV9TzwVmoyGhpooh1vZ5F598KGd6zckXyYBw5HWA7ff8eL928pYw2mlzi1uaXnr0cfLu7Qsb6v5VSd3Kz3bO3u2d87LoZnxw4ny3LV6TXkb/nXNUfaW88dppUbVQjkMR42qhXLUyWllARmZnDh0+tSh06e+H/l5ZHJirFDINzevyC/etPKWe9bcumP9hvaly2rkVtZwVM7k9PTrR4+8eeyrqStX/r7qxULhYqEw8MvIhye/femzT++7rf2FrduKxWLl9qwEw1Ehg2OjO/t6z45emHW9E0ODJ4YGZ31YBRiOSjg7eqGr9+3z479WYrH544I0uT+KxT0fvL/gJsN3K5XQ+/XxGjlNRClHWsVicf+xo2nXSMZwpPXFmYGhsbG0ayRjONL65Lv+tAukVCd3KzX704Rvzv2Q8u1LSzkS+v3q1f7hHxMukJjhSOiniUu//fPD0IXFcCQ0PjWV8NnTMxwJGQ5KuuYLtgVHOSjJcGA4iFMOlIM45UA5iFMOlIM45UA5iFMOlIM45UA5iFMOlIM45UA5iFMOSsryPXsdHmakHLjmIE45UA7ilAPlIE45UA7ilAPlIE45UA7ilAPlIE45UA7ilAPlIE45KKlq/5qw4lz3gntb3jv+SrX2ueuxOyu/tHLgmoM45UA5iFMOlIM45UA5iPNDapSDONccKAdxyoFyEKccKAdxyoFyEKccKAdxyoFyEKccKAdxyoFyEKccKAdxyoFyEKccKAdxyoFyEKccKAdxyoFyEKcclPQnTNGwemwFdg8AAAAASUVORK5CYII=">
+<style>
+/* Plan: Lernkarten-App fuer iPhone. Flaches Blau-Weiss mit rundem Display-Font, grosse Tippflaechen, unten Tab-Leiste. */
+:root{
+  --bg:#F3F5FA;--surface:#FFFFFF;--ink:#13203A;--muted:#5B6784;--line:#DDE2EE;
+  --accent:#0B7A75;--accent-soft:#DDF3F1;--on-accent:#FFFFFF;
+  --m:#1F5FD1;--m-soft:#E3ECFF;--f:#C42650;--f-soft:#FDE4EA;
+  --good:#168A5C;--good-soft:#DDF4EA;--bad:#C93636;--bad-soft:#FCE4E4;--warn-soft:#FFF1D6;--warn:#8A5A00;
+  --fd:ui-rounded,'SF Pro Rounded','Nunito','Segoe UI',system-ui,-apple-system,sans-serif;
+  --fb:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --ipa:'Charis SIL','Gentium Plus','Noto Sans','Arial Unicode MS',system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1424;--surface:#172036;--ink:#EAF0FF;--muted:#9AA7C7;--line:#2A3552;
+    --accent:#5FD3C8;--accent-soft:#123A38;--on-accent:#0E1424;--m:#8DB0FF;--m-soft:#1B2B52;--f:#FF8FAB;--f-soft:#4A1D2B;
+    --good:#4FD39B;--good-soft:#123B2D;--bad:#FF8484;--bad-soft:#4A1F25;--warn-soft:#3F3216;--warn:#F2C46B;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E1424;--surface:#172036;--ink:#EAF0FF;--muted:#9AA7C7;--line:#2A3552;
+  --accent:#5FD3C8;--accent-soft:#123A38;--on-accent:#0E1424;--m:#8DB0FF;--m-soft:#1B2B52;--f:#FF8FAB;--f-soft:#4A1D2B;
+  --good:#4FD39B;--good-soft:#123B2D;--bad:#FF8484;--bad-soft:#4A1F25;--warn-soft:#3F3216;--warn:#F2C46B;
+  color-scheme:dark;
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--fb);font-size:16px;line-height:1.45;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+body.noscroll{overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+h1,h2,h3{font-family:var(--fd);font-weight:600;margin:0;text-wrap:balance}
+.muted{color:var(--muted)}
+.ipa{font-family:var(--ipa)}
+</style>
+<style>
+#app{height:100%;display:flex;flex-direction:column}
+header{padding:calc(14px + env(safe-area-inset-top)) 20px 6px;display:flex;align-items:baseline;gap:10px}
+header h1{font-size:26px;color:var(--accent)}
+header span{color:var(--muted);font-size:14px;font-weight:600}
+main{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:8px 16px 28px;display:flex;flex-direction:column;gap:14px}
+nav{display:flex;gap:4px;background:var(--surface);border-top:1px solid var(--line);padding:6px 10px calc(8px + env(safe-area-inset-bottom))}
+nav button{flex:1;min-height:48px;border:0;background:none;border-radius:14px;font-weight:700;font-size:15px;color:var(--muted)}
+nav button[aria-current="page"]{background:var(--accent-soft);color:var(--accent)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px}
+.panel h2{font-size:19px;margin-bottom:10px}
+.eyebrow{margin:0 0 2px;font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.hero{text-align:center;padding:22px 18px}
+.hero .big{font-family:var(--fd);font-size:76px;line-height:1;color:var(--accent);font-weight:600}
+.hero p{margin:6px 0 0}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.hero .row{margin-top:18px}
+.hero .row .btn{flex:1}
+.btn{min-height:50px;padding:0 20px;border-radius:16px;border:2px solid var(--accent);background:var(--accent);color:var(--on-accent);font-weight:800;font-size:17px}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.soft{background:var(--accent-soft);border-color:transparent;color:var(--accent)}
+.btn.bad{background:transparent;border-color:var(--bad);color:var(--bad)}
+.btn.good{background:var(--good);border-color:var(--good);color:var(--surface)}
+.btn[disabled]{opacity:.45;cursor:default}
+.btn.small{min-height:40px;font-size:15px;padding:0 14px;border-radius:12px}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.field>label,.label{font-weight:800;font-size:14px;color:var(--muted)}
+.seg{display:flex;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:3px;gap:3px}
+.seg button{flex:1;min-height:42px;border:0;border-radius:11px;background:none;font-weight:700;font-size:13.5px;color:var(--muted);padding:0 4px}
+.seg button[aria-checked="true"]{background:var(--surface);color:var(--accent);box-shadow:0 1px 3px rgba(20,32,58,.18)}
+select,input[type=text],input[type=search],textarea{width:100%;min-height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);padding:10px 14px;font-size:16px}
+textarea{min-height:130px;resize:vertical;line-height:1.4}
+.note{font-size:14px;color:var(--muted);margin:8px 0 0}
+.bar{display:flex;height:16px;border-radius:99px;overflow:hidden;background:var(--line);margin:10px 0 8px}
+.bar i{display:block;height:100%}
+.bar .s-new{background:var(--line)}
+.bar .s-mid{background:var(--accent)}
+.bar .s-top{background:var(--good)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.legend b{color:var(--ink)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;background:var(--line)}
+.dot.mid{background:var(--accent)}.dot.top{background:var(--good)}
+.item{border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0}
+.item>button{width:100%;text-align:left;background:none;border:0;padding:12px 2px;display:flex;gap:10px;align-items:center;min-height:56px}
+.item .txt{flex:1;min-width:0}
+.item .fr{font-weight:800;font-size:17px;overflow-wrap:anywhere}
+.item .de{color:var(--muted);font-size:15px;overflow-wrap:anywhere}
+.item .detail{padding:0 2px 14px;font-size:15px;display:flex;flex-direction:column;gap:4px}
+.tag{font-size:12px;font-weight:800;border-radius:99px;padding:2px 9px;background:var(--bg);color:var(--muted);white-space:nowrap}
+.tag.mid{background:var(--accent-soft);color:var(--accent)}
+.tag.top{background:var(--good-soft);color:var(--good)}
+.spk{width:44px;height:44px;border-radius:50%;border:0;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;flex:none}
+.spk svg{width:22px;height:22px}
+.thumbs{display:flex;gap:8px;overflow-x:auto;margin:12px 0}
+.thumbs img{height:84px;width:auto;border-radius:10px;border:1px solid var(--line)}
+.rev{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.rev:last-child{border-bottom:0}
+.rev input[type=checkbox]{width:26px;height:26px;margin-top:12px;flex:none;accent-color:var(--accent)}
+.rev .cols{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.rev input[type=text]{min-height:44px}
+.msg{border-radius:14px;padding:12px 14px;font-size:15px;background:var(--accent-soft);color:var(--ink)}
+.msg.warn{background:var(--warn-soft);color:var(--warn)}
+.msg.bad{background:var(--bad-soft);color:var(--bad)}
+.toast{position:fixed;left:16px;right:16px;bottom:calc(90px + env(safe-area-inset-bottom));z-index:50;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:14px;font-weight:700;text-align:center}
+</style>
+<style>
+#session{position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;flex-direction:column;padding:calc(10px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom))}
+#session[hidden]{display:none}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.top .x{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);font-size:20px;line-height:1;flex:none}
+.prog{flex:1}
+.prog small{display:block;font-weight:800;font-size:13px;color:var(--muted);margin-bottom:5px}
+.prog .track{height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.prog .track i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .25s}
+.stage{flex:1;min-height:0;display:flex;flex-direction:column;gap:14px;overflow-y:auto}
+.card{flex:1;min-height:240px;background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:26px 22px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;width:100%;box-shadow:0 6px 20px rgba(20,32,58,.07);animation:pop .22s ease-out}
+@keyframes pop{from{transform:scale(.97);opacity:.6}to{transform:none;opacity:1}}
+.card .word{font-family:var(--fd);font-weight:600;font-size:clamp(30px,9vw,42px);line-height:1.15;overflow-wrap:anywhere}
+.card .rule{width:60px;height:3px;border-radius:3px;background:var(--line);margin:6px 0}
+.card .ph{color:var(--muted);font-size:19px}
+.card .ex{font-size:17px;max-width:30ch}
+.card .hint{font-size:14px;color:var(--muted)}
+.card .tap{margin-top:8px;font-size:14px;font-weight:700;color:var(--accent)}
+.actions{display:flex;gap:12px}
+.actions .btn{flex:1;min-height:58px;font-size:18px}
+.accents{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.accents button{min-width:44px;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);font-size:19px;font-weight:700}
+.answer{font-size:20px;min-height:56px;text-align:center}
+.fb{border-radius:18px;padding:14px 16px;text-align:center;font-size:17px}
+.fb.ok{background:var(--good-soft);color:var(--good)}
+.fb.no{background:var(--bad-soft);color:var(--bad)}
+.fb .right{display:block;font-family:var(--fd);font-size:25px;font-weight:600;margin-top:4px;color:var(--ink);overflow-wrap:anywhere}
+.fb .you{display:block;font-size:15px;opacity:.85;margin-top:4px}
+.end{text-align:center;padding:10px 0}
+.end .big{font-family:var(--fd);font-size:64px;color:var(--accent);line-height:1}
+.wronglist{text-align:left;margin:14px 0 0;padding:0;list-style:none}
+.wronglist li{padding:9px 0;border-bottom:1px solid var(--line)}
+.wronglist b{display:block}
+.g-m{color:var(--m)}.g-f{color:var(--f)}
+.gb{display:inline-block;border-radius:99px;padding:5px 14px;font-weight:800;font-size:15px;border:2px solid;line-height:1.3}
+.gb-m{color:var(--m);background:var(--m-soft);border-color:var(--m)}
+.gb-f{color:var(--f);background:var(--f-soft);border-color:var(--f)}
+.gb-x{color:var(--ink);background:var(--bg);border-color:var(--line)}
+.card.cg-m{border-top:10px solid var(--m)}
+.card.cg-f{border-top:10px solid var(--f)}
+.fb .right.g-m{color:var(--m)}.fb .right.g-f{color:var(--f)}
+.fb .gb{margin-top:6px}
+.sharebox{display:flex;flex-direction:column;gap:10px}
+</style>
+</head>
+<body>
+<div id="app">
+  <header><h1>Vokabeltrainer</h1><span>Français · Unité 1</span></header>
+  <main id="main" aria-live="polite"></main>
+  <nav id="tabs" aria-label="Bereiche">
+    <button data-tab="start">Start</button>
+    <button data-tab="list">Liste</button>
+    <button data-tab="new">Neu</button>
+  </nav>
+</div>
+<div id="session" hidden role="dialog" aria-modal="true" aria-label="Lernrunde"></div>
+<div id="toast" class="toast" hidden role="status"></div>
+
+<script type="application/json" id="vocab">[{"id": "b4ddca488", "fr": "C'est parti!", "de": "Los geht's!", "ph": "[sɛparti]", "ex": "C'est parti!", "hint": "fam.", "page": 176}, {"id": "bd5a02c28", "fr": "Salut!", "de": "Hallo! auch: Tschüss!", "ph": "[saly]", "ex": "", "hint": "fam.", "page": 176}, {"id": "be19875a7", "fr": "Tu t'appelles comment?", "de": "Wie heißt du?", "ph": "[tytapɛlkɔmɑ̃]", "ex": "", "hint": "", "page": 176}, {"id": "bb266c3b3", "fr": "je m'appelle + Name", "de": "ich heiße + Name", "ph": "[ʒəmapɛl]", "ex": "Salut! Je m'appelle Léo.", "hint": "", "page": 176}, {"id": "bb27b7459", "fr": "Et toi ?", "de": "Und du?", "ph": "[etwa]", "ex": "Et toi ? Tu t'appelles comment ?", "hint": "", "page": 176}, {"id": "bb2f6401e", "fr": "et", "de": "und", "ph": "[e]", "ex": "Salut Marine et Léo !", "hint": "", "page": 176}, {"id": "bcc3ff1ff", "fr": "toi", "de": "du", "ph": "[twa]", "ex": "Je m'appelle Léo, et toi ?", "hint": "", "page": 176}, {"id": "bb4a5d3f0", "fr": "À plus !", "de": "Bis später!", "ph": "[aplys]", "ex": "– Salut ! – À plus !", "hint": "fam.", "page": 176}, {"id": "b5faeaebb", "fr": "Ça va ?", "de": "Wie geht's? / Geht's (dir) gut?", "ph": "[sava]", "ex": "Salut, ça va ?", "hint": "", "page": 176}, {"id": "bc4f2920a", "fr": "bof", "de": "Na ja. / Es geht so.", "ph": "[bɔf]", "ex": "Bof.", "hint": "fam.", "page": 176}, {"id": "b5d214d3b", "fr": "Et toi ?", "de": "hier: Und dir?", "ph": "[etwa]", "ex": "Et toi ?", "hint": "", "page": 176}, {"id": "bfe27b3d2", "fr": "Ça va.", "de": "Es geht mir gut.", "ph": "[sava]", "ex": "Ça va.", "hint": "", "page": 176}, {"id": "bee8664e9", "fr": "super", "de": "super, toll", "ph": "[sypɛʀ]", "ex": "– Et toi, ça va ? – Super !", "hint": "adj. inv. fam.", "page": 176}, {"id": "b75cfccdb", "fr": "ah", "de": "ach, ach so", "ph": "[a]", "ex": "", "hint": "", "page": 176}, {"id": "bd535cc58", "fr": "Ça sonne !", "de": "Es klingelt!", "ph": "[sasɔn]", "ex": "Ah, ça sonne !", "hint": "", "page": 176}, {"id": "bf4a1d78f", "fr": "À demain !", "de": "Bis morgen!", "ph": "[adəmɛ̃]", "ex": "– Salut ! – À demain !", "hint": "", "page": 177}, {"id": "b1b10238c", "fr": "Bonjour !", "de": "Guten Tag!, Guten Morgen!", "ph": "[bɔ̃ʒuʀ]", "ex": "Bonjour ! Ça va ?", "hint": "", "page": 177}, {"id": "bf4dfe609", "fr": "la classe", "de": "die Klasse", "ph": "[laklɑs]", "ex": "", "hint": "engl. class", "page": 177}, {"id": "b4a5f52c1", "fr": "Madame / Mme", "de": "Frau (Anrede)", "ph": "[madam]", "ex": "Bonjour, Madame !", "hint": "Anrede ohne Namen", "page": 177}, {"id": "bae8f78b9", "fr": "Monsieur / M.", "de": "Herr (Anrede)", "ph": "[məsjø]", "ex": "Bonjour, Monsieur !", "hint": "Anrede ohne Namen", "page": 177}, {"id": "b8a4f8d48", "fr": "Au revoir !", "de": "Auf Wiedersehen!", "ph": "[ɔʀəvwaʀ]", "ex": "Au revoir, Madame !", "hint": "", "page": 177}, {"id": "b364ebc54", "fr": "Tu as quel âge ?", "de": "Wie alt bist du?", "ph": "[tyakɛlɑʒ]", "ex": "Tu as quel âge, Léo ?", "hint": "", "page": 177}, {"id": "b811ccd61", "fr": "j'ai … ans", "de": "ich bin … Jahre alt", "ph": "[ʒɛ…ɑ̃]", "ex": "J'ai douze ans.", "hint": "", "page": 177}, {"id": "b41be8da6", "fr": "zéro", "de": "null", "ph": "[zeʀo]", "ex": "", "hint": "Zahl 0", "page": 177}, {"id": "beff10cec", "fr": "un", "de": "eins", "ph": "[ɛ̃]", "ex": "", "hint": "Zahl 1", "page": 177}, {"id": "be79d52b9", "fr": "deux", "de": "zwei", "ph": "[dø]", "ex": "", "hint": "Zahl 2", "page": 177}, {"id": "b40115273", "fr": "trois", "de": "drei", "ph": "[tʀwa]", "ex": "", "hint": "Zahl 3", "page": 177}, {"id": "be0647592", "fr": "quatre", "de": "vier", "ph": "[katʀ]", "ex": "", "hint": "Zahl 4", "page": 177}, {"id": "b1e6b7424", "fr": "cinq", "de": "fünf", "ph": "[sɛ̃k]", "ex": "", "hint": "Zahl 5", "page": 177}, {"id": "bdc21f182", "fr": "six", "de": "sechs", "ph": "[sis]", "ex": "", "hint": "Zahl 6", "page": 177}, {"id": "b9d67e042", "fr": "sept", "de": "sieben", "ph": "[sɛt]", "ex": "", "hint": "Zahl 7", "page": 177}, {"id": "b35180b32", "fr": "huit", "de": "acht", "ph": "[ɥit]", "ex": "", "hint": "Zahl 8", "page": 177}, {"id": "b938cb784", "fr": "neuf", "de": "neun", "ph": "[nœf]", "ex": "", "hint": "Zahl 9", "page": 177}, {"id": "b1a35bf3a", "fr": "dix", "de": "zehn", "ph": "[dis]", "ex": "", "hint": "Zahl 10", "page": 177}, {"id": "b9b8852ed", "fr": "onze", "de": "elf", "ph": "[ɔ̃z]", "ex": "", "hint": "Zahl 11", "page": 177}, {"id": "b512ea1b1", "fr": "douze", "de": "zwölf", "ph": "[duz]", "ex": "", "hint": "Zahl 12", "page": 177}, {"id": "b89b0eaf2", "fr": "treize", "de": "dreizehn", "ph": "[tʀɛz]", "ex": "", "hint": "Zahl 13", "page": 177}, {"id": "b5d61f808", "fr": "quatorze", "de": "vierzehn", "ph": "[katɔʀz]", "ex": "", "hint": "Zahl 14", "page": 177}, {"id": "b4dcd7860", "fr": "quinze", "de": "fünfzehn", "ph": "[kɛ̃z]", "ex": "", "hint": "Zahl 15", "page": 177}, {"id": "b172b6522", "fr": "seize", "de": "sechzehn", "ph": "[sɛz]", "ex": "", "hint": "Zahl 16", "page": 177}, {"id": "bbcff4710", "fr": "dix-sept", "de": "siebzehn", "ph": "[disɛt]", "ex": "", "hint": "Zahl 17", "page": 177}, {"id": "b611917e9", "fr": "dix-huit", "de": "achtzehn", "ph": "[dizɥit]", "ex": "", "hint": "Zahl 18", "page": 177}, {"id": "be1db4b3b", "fr": "dix-neuf", "de": "neunzehn", "ph": "[diznœf]", "ex": "", "hint": "Zahl 19", "page": 177}, {"id": "be27adcfa", "fr": "vingt", "de": "zwanzig", "ph": "[vɛ̃]", "ex": "", "hint": "Zahl 20", "page": 177}, {"id": "bd74dc200", "fr": "Tu habites où ?", "de": "Wo wohnst du?", "ph": "[tyabitu]", "ex": "Tu habites où ?", "hint": "", "page": 177}, {"id": "beda8f067", "fr": "j'habite", "de": "ich wohne", "ph": "[ʒabit]", "ex": "J'habite en Allemagne.", "hint": "", "page": 177}, {"id": "bc5a95711", "fr": "en", "de": "in (bei Ländern)", "ph": "[ɑ̃]", "ex": "J'habite en France !", "hint": "", "page": 177}, {"id": "bc1ccd508", "fr": "à", "de": "in (bei Städten)", "ph": "[a]", "ex": "J'habite à Paris.", "hint": "", "page": 177}, {"id": "b45c8abb2", "fr": "l'Allemagne", "de": "Deutschland", "ph": "[lalmaɲ]", "ex": "J'habite en Allemagne.", "hint": "f.", "page": 177}, {"id": "b7cb5b5bf", "fr": "la France", "de": "Frankreich", "ph": "[lafʀɑ̃s]", "ex": "J'habite en France !", "hint": "", "page": 177}, {"id": "bb0cd9e6d", "fr": "Paris", "de": "Paris (Hauptstadt Frankreichs)", "ph": "[pari]", "ex": "J'habite à Paris.", "hint": "Nur Satzanfänge und Eigennamen werden großgeschrieben", "page": 177}, {"id": "b2a4d68", "fr": "moi", "de": "ich (betonte Form des Personalpronomens)", "ph": "[mwa]", "ex": "Toi et moi. (engl. You and me.)", "hint": "", "page": 178}, {"id": "bc66f602", "fr": "j'aime", "de": "ich mag", "ph": "[ʒɛm]", "ex": "Moi, j'aime la pizza.", "hint": "", "page": 178}, {"id": "bee1550b3", "fr": "je n'aime pas", "de": "ich mag … nicht, ich mag keinen/keine", "ph": "[ʒənɛmpa]", "ex": "Je n'aime pas les rats.", "hint": "", "page": 178}, {"id": "bfb21d80c", "fr": "mais", "de": "aber", "ph": "[mɛ]", "ex": "Mais j'aime les chats.", "hint": "", "page": 178}, {"id": "b99c29385", "fr": "les jeux vidéo", "de": "die Videospiele", "ph": "[leʒøvideo]", "ex": "", "hint": "m. pl.", "page": 178}, {"id": "bd979d9c2", "fr": "le shopping", "de": "das Einkaufen, das Shoppen", "ph": "[ləʃɔpiŋ]", "ex": "", "hint": "engl. shopping", "page": 178}, {"id": "b76c09776", "fr": "le sport", "de": "der Sport", "ph": "[ləspɔʀ]", "ex": "", "hint": "", "page": 178}, {"id": "b292a03e9", "fr": "la musique", "de": "die Musik", "ph": "[lamyzik]", "ex": "", "hint": "", "page": 178}, {"id": "bc841ba14", "fr": "la nature", "de": "die Natur", "ph": "[lanatyʀ]", "ex": "", "hint": "engl. nature", "page": 178}, {"id": "bdf379d3d", "fr": "le chocolat", "de": "die Schokolade", "ph": "[ləʃɔkɔla]", "ex": "", "hint": "engl. chocolate", "page": 178}, {"id": "bd3ecdcbd", "fr": "les spaghettis", "de": "die Spaghetti", "ph": "[lespageti]", "ex": "", "hint": "m. pl.", "page": 178}, {"id": "b5951f1c9", "fr": "la pizza", "de": "die Pizza", "ph": "[lapidza]", "ex": "", "hint": "", "page": 178}, {"id": "b7f0843bf", "fr": "les tomates", "de": "die Tomaten", "ph": "[letɔmat]", "ex": "", "hint": "f. pl.", "page": 178}, {"id": "b23abd915", "fr": "la salade", "de": "der Salat", "ph": "[lasalad]", "ex": "", "hint": "engl. salad", "page": 178}, {"id": "b817e6722", "fr": "le jaune", "de": "Gelb", "ph": "[ləʒon]", "ex": "", "hint": "", "page": 178}, {"id": "b7a3bebaa", "fr": "le rouge", "de": "Rot", "ph": "[ləʀuʒ]", "ex": "", "hint": "", "page": 178}, {"id": "bc909cc59", "fr": "le bleu", "de": "Blau", "ph": "[ləblø]", "ex": "", "hint": "Les Bleus = die französische Fußballnationalmannschaft", "page": 178}, {"id": "b71e140e6", "fr": "le vert", "de": "Grün", "ph": "[ləvɛʀ]", "ex": "", "hint": "", "page": 178}, {"id": "baee8d29f", "fr": "le noir", "de": "Schwarz", "ph": "[lənwaʀ]", "ex": "", "hint": "", "page": 178}, {"id": "bc94f5b6c", "fr": "les chats", "de": "die Katzen", "ph": "[leʃa]", "ex": "", "hint": "m. pl.", "page": 178}, {"id": "bdf945432", "fr": "les chiens", "de": "die Hunde", "ph": "[leʃjɛ̃]", "ex": "", "hint": "m. pl.", "page": 178}, {"id": "b9d211f40", "fr": "les rats", "de": "die Ratten", "ph": "[leʀa]", "ex": "", "hint": "m. pl.; engl. rats", "page": 178}, {"id": "b82a6465c", "fr": "les poissons", "de": "die Fische", "ph": "[lepwasɔ̃]", "ex": "", "hint": "m. pl.", "page": 178}, {"id": "be1accd5e", "fr": "les tortues", "de": "die Schildkröten", "ph": "[letɔʀty]", "ex": "J'aime les tortues.", "hint": "f. pl.", "page": 178}, {"id": "bdfdfd559", "fr": "Tu aimes … ?", "de": "Magst du …?", "ph": "[tyɛm]", "ex": "Tu aimes les chiens ?", "hint": "", "page": 178}, {"id": "bc40c4490", "fr": "oui", "de": "ja", "ph": "[wi]", "ex": "– Tu aimes la musique ? – Oui.", "hint": "adv.", "page": 178}, {"id": "b5550f8eb", "fr": "non", "de": "nein", "ph": "[nɔ̃]", "ex": "– Tu aimes le sport ? – Non.", "hint": "adv.", "page": 178}, {"id": "bbe820d98", "fr": "ou", "de": "oder", "ph": "[u]", "ex": "Tu aimes le rouge ou le vert ?", "hint": "", "page": 178}, {"id": "bfed65786", "fr": "Bienvenue !", "de": "Willkommen!", "ph": "[bjɛ̃vəny]", "ex": "Bienvenue à Paris !", "hint": "", "page": 179}, {"id": "b5156ba3b", "fr": "la ville", "de": "die Stadt", "ph": "[lavil]", "ex": "", "hint": "", "page": 179}, {"id": "b78318b4a", "fr": "le cinéma", "de": "das Kino", "ph": "[ləsinema]", "ex": "", "hint": "engl. cinema", "page": 179}, {"id": "beb250b0c", "fr": "le parc", "de": "der Park", "ph": "[ləpaʀk]", "ex": "", "hint": "", "page": 179}, {"id": "bf24b5eb2", "fr": "le théâtre", "de": "das Theater", "ph": "[ləteɑtʀ]", "ex": "", "hint": "", "page": 179}, {"id": "b5e327233", "fr": "le café", "de": "hier: das Café, auch: der Kaffee", "ph": "[ləkafe]", "ex": "", "hint": "", "page": 179}, {"id": "b5ecaecbf", "fr": "le restaurant", "de": "das Restaurant", "ph": "[ləʀɛstɔʀɑ̃]", "ex": "", "hint": "", "page": 179}, {"id": "ba448432b", "fr": "l'hôtel", "de": "das Hotel", "ph": "[lotɛl]", "ex": "", "hint": "m.", "page": 179}, {"id": "b86ca3abd", "fr": "le musée", "de": "das Museum", "ph": "[ləmyze]", "ex": "", "hint": "", "page": 179}, {"id": "b360c8a11", "fr": "le métro", "de": "die U-Bahn, die Metro", "ph": "[ləmetʀo]", "ex": "", "hint": "", "page": 179}, {"id": "bb8785ce4", "fr": "la tour", "de": "der Turm", "ph": "[latuʀ]", "ex": "C'est la Tour Eiffel.", "hint": "", "page": 179}, {"id": "b38119c2", "fr": "le supermarché", "de": "der Supermarkt", "ph": "[ləsypɛʀmaʀʃe]", "ex": "", "hint": "", "page": 179}, {"id": "bbda755c", "fr": "le collège", "de": "die Schule", "ph": "[ləkɔlɛʒ]", "ex": "", "hint": "Schule in Frankreich für alle Schüler von der sechsten bis neunten Klasse", "page": 179}, {"id": "bda981cf8", "fr": "le stade", "de": "das Stadion", "ph": "[ləstad]", "ex": "", "hint": "engl. stadium", "page": 179}, {"id": "b6197229f", "fr": "pardon", "de": "Verzeihung, Entschuldigung", "ph": "[paʀdɔ̃]", "ex": "Pardon, Madame.", "hint": "", "page": 179}, {"id": "b3af7900b", "fr": "Où est … ?", "de": "Wo ist …?", "ph": "[uɛ]", "ex": "Où est le stade ?", "hint": "", "page": 179}, {"id": "b79e2db05", "fr": "Où … ?", "de": "Wo …?, Wohin …?", "ph": "[u]", "ex": "Où est le collège ?", "hint": "Fragewort; où (wo) mit Akzent, ou (oder) ohne", "page": 179}, {"id": "bb9e201e6", "fr": "c'est", "de": "das ist", "ph": "[sɛ]", "ex": "C'est le stade.", "hint": "", "page": 180}, {"id": "b146d6892", "fr": "là", "de": "da, hier", "ph": "[la]", "ex": "Le métro, c'est là. (Die Metro ist da.)", "hint": "adv.", "page": 180}, {"id": "b849db16f", "fr": "merci", "de": "danke", "ph": "[mɛʀsi]", "ex": "Merci, Monsieur.", "hint": "", "page": 180}, {"id": "b9a0a1c21", "fr": "Tu t'appelles comment ?", "de": "Wie heißt du?", "ph": "[tytapɛlkɔmɑ̃]", "ex": "", "hint": "", "page": 180}, {"id": "b47af7b32", "fr": "ce sont", "de": "das sind", "ph": "[səsɔ̃]", "ex": "Ce sont Noé et Max.", "hint": "", "page": 180}, {"id": "b7153e3d1", "fr": "C'est qui ?", "de": "Wer ist das?", "ph": "[sɛki]", "ex": "– C'est qui ?", "hint": "", "page": 180}, {"id": "bdf69e50e", "fr": "moi, c'est + Name", "de": "ich heiße + Name", "ph": "[mwasɛ]", "ex": "= je m'appelle", "hint": "wörtlich: Name + „das bin ich“", "page": 180}, {"id": "b307d9e7a", "fr": "Comment … ?", "de": "Wie …?", "ph": "[kɔmɑ̃]", "ex": "Tu t'appelles comment ?", "hint": "Fragewort", "page": 180}, {"id": "bed4b138f", "fr": "voilà", "de": "hier ist, hier sind", "ph": "[vwala]", "ex": "Voilà Idriss. (Hier ist Idriss.)", "hint": "", "page": 180}, {"id": "b3d6615d3", "fr": "la fille", "de": "das Mädchen", "ph": "[lafij]", "ex": "La fille, c'est Jeanne.", "hint": "", "page": 180}, {"id": "b5816362a", "fr": "le garçon", "de": "der Junge", "ph": "[ləgaʀsɔ̃]", "ex": "Le garçon, c'est Gabin.", "hint": "", "page": 180}, {"id": "b32622b5a", "fr": "l'ami / l'amie", "de": "der/die Freund/in", "ph": "[lami]", "ex": "Jeanne, c'est l'amie de Gabin.", "hint": "m./f.", "page": 180}, {"id": "bb06e0ada", "fr": "de", "de": "von", "ph": "[də]", "ex": "Gabin, c'est l'ami de Jeanne.", "hint": "", "page": 180}, {"id": "b58895a4d", "fr": "mon ami / mon amie", "de": "mein/e Freund/in", "ph": "[mɔ̃nami]", "ex": "Noé, c'est mon ami.", "hint": "", "page": 180}, {"id": "bd5a0c51e", "fr": "il / elle s'appelle", "de": "er/sie heißt", "ph": "[il/ɛlsapɛl]", "ex": "Elle s'appelle Léa.", "hint": "", "page": 180}, {"id": "bae69bdf8", "fr": "le / la / l'", "de": "bestimmter Artikel im Singular", "ph": "[lə/la/l]", "ex": "J'aime le sport et la musique. (Ich mag Sport und Musik.)", "hint": "", "page": 180}, {"id": "be62a3b2a", "fr": "les", "de": "bestimmter Artikel im Plural", "ph": "[le]", "ex": "J'aime les chats. (Ich mag Katzen.)", "hint": "", "page": 180}, {"id": "b7077e26f", "fr": "avec", "de": "mit", "ph": "[avɛk]", "ex": "La fille avec le chien, c'est Léa !", "hint": "", "page": 180}, {"id": "ba58ce315", "fr": "d'accord", "de": "einverstanden, okay", "ph": "[dakɔʀ]", "ex": "– D'accord ? – Oui, d'accord !", "hint": "", "page": 180}, {"id": "ba7bfac45", "fr": "Je ne sais pas.", "de": "Ich weiß es nicht.", "ph": "[ʒənəsɛpa]", "ex": "– C'est qui ? – Je ne sais pas.", "hint": "", "page": 180}, {"id": "bca956abb", "fr": "ici", "de": "hier", "ph": "[isi]", "ex": "Le métro, c'est ici ?", "hint": "adv.", "page": 180}, {"id": "ba56b7c92", "fr": "depuis", "de": "seit, seitdem", "ph": "[dəpɥi]", "ex": "J'habite ici depuis samedi.", "hint": "adv.", "page": 180}, {"id": "b40c26abb", "fr": "samedi", "de": "Samstag, am Samstag", "ph": "[samdi]", "ex": "J'habite ici depuis samedi.", "hint": "", "page": 180}, {"id": "b103a881c", "fr": "cool", "de": "cool", "ph": "[kul]", "ex": "", "hint": "adj. inv. fam.", "page": 181}, {"id": "b8119f67e", "fr": "alors", "de": "also", "ph": "[alɔʀ]", "ex": "Alors, c'est parti !", "hint": "adv.", "page": 181}, {"id": "b55b9785f", "fr": "dans", "de": "in", "ph": "[dɑ̃]", "ex": "J'habite dans le quartier.", "hint": "", "page": 181}, {"id": "b2022a373", "fr": "le quartier", "de": "das Viertel", "ph": "[ləkaʀtje]", "ex": "C'est le quartier de Léo.", "hint": "", "page": 181}, {"id": "b3d957b1d", "fr": "coucou", "de": "hi", "ph": "[kuku]", "ex": "Coucou, ça va ?", "hint": "fam.", "page": 181}, {"id": "bd4866f34", "fr": "c'est nous", "de": "das sind wir / wir sind's", "ph": "[sɛnu]", "ex": "Salut, c'est nous !", "hint": "", "page": 181}, {"id": "bb2562048", "fr": "c'est moi", "de": "das bin ich / ich bin's", "ph": "[sɛmwa]", "ex": "Coucou, c'est moi !", "hint": "", "page": 181}, {"id": "bdd544173", "fr": "être", "de": "sein", "ph": "[ɛtʀ]", "ex": "Je suis à Paris.", "hint": "Verbes, S. 160", "page": 181}, {"id": "b8ef99b70", "fr": "de", "de": "hier: aus", "ph": "[də]", "ex": "Je suis de Berlin.", "hint": "", "page": 181}, {"id": "b28634694", "fr": "la rue", "de": "die Straße", "ph": "[laʀy]", "ex": "C'est la rue de Belleville.", "hint": "J'habite rue de Belleville. (ohne Artikel/Präposition)", "page": 181}, {"id": "b3643b34b", "fr": "la Tunisie", "de": "Tunesien", "ph": "[latynizi]", "ex": "J'aime la Tunisie.", "hint": "", "page": 181}, {"id": "b5797d53f", "fr": "sympa / sympathique", "de": "nett, sympathisch", "ph": "[sɛ̃pa / sɛ̃patik]", "ex": "Il est sympa.", "hint": "sympa: fam.; m./f. adj.", "page": 181}, {"id": "bb5700250", "fr": "dans la même classe", "de": "in derselben Klasse", "ph": "[dɑ̃lamɛmklɑs]", "ex": "Elles sont dans la même classe.", "hint": "", "page": 181}, {"id": "b7adc75e0", "fr": "aussi", "de": "auch", "ph": "[osi]", "ex": "Elle est aussi ici.", "hint": "adv.", "page": 181}, {"id": "b3478f625", "fr": "ensemble", "de": "zusammen", "ph": "[ɑ̃sɑ̃bl]", "ex": "Ils sont ensemble.", "hint": "adv.", "page": 181}, {"id": "b48f21060", "fr": "le club", "de": "die AG, der Verein, der Klub", "ph": "[ləklœb]", "ex": "Gabin est dans le club de drones.", "hint": "", "page": 181}, {"id": "ba12e2da9", "fr": "le drone", "de": "die Drohne", "ph": "[lədʀɔn]", "ex": "", "hint": "", "page": 181}, {"id": "b24147088", "fr": "le club de drones", "de": "die Drohnen-AG", "ph": "[ləklœbdədʀɔn]", "ex": "", "hint": "", "page": 181}, {"id": "b6a054f65", "fr": "la sixième", "de": "die sechste Klasse", "ph": "[lasizjɛm]", "ex": "Je suis en sixième.", "hint": "In Frankreich zählt man ab der sechsten Klasse rückwärts", "page": 181}, {"id": "b215e6a2a", "fr": "la cinquième", "de": "die siebte Klasse", "ph": "[lasɛ̃kjɛm]", "ex": "", "hint": "wörtlich: „die Fünfte“", "page": 181}, {"id": "bb7080385", "fr": "le basket", "de": "Basketball, das Basketballspielen", "ph": "[ləbasket]", "ex": "J'aime le basket. (Ich mag Basketball.)", "hint": "", "page": 181}, {"id": "b4884d460", "fr": "la série", "de": "die Serie", "ph": "[laseʀi]", "ex": "Je n'aime pas les séries. (Ich mag Serien nicht.)", "hint": "", "page": 181}, {"id": "b43cd798c", "fr": "la danse", "de": "der Tanz, das Tanzen", "ph": "[ladɑ̃s]", "ex": "", "hint": "engl. dance", "page": 181}, {"id": "b14ccea4f", "fr": "souvent", "de": "oft", "ph": "[suvɑ̃]", "ex": "Lili-Rose est souvent en retard.", "hint": "adv.", "page": 181}, {"id": "bc6929edb", "fr": "en retard", "de": "zu spät, mit Verspätung", "ph": "[ɑ̃ʀətaʀ]", "ex": "Vous êtes en retard !", "hint": "", "page": 181}, {"id": "b613d1d0a", "fr": "c'est un peu compliqué", "de": "es/das ist etwas kompliziert", "ph": "[sɛtœ̃pøkɔ̃plike]", "ex": "Avec toi, c'est un peu compliqué !", "hint": "", "page": 182}, {"id": "b1e038884", "fr": "Tu es d'où ?", "de": "Woher kommst du?", "ph": "[tyedu]", "ex": "– Tu es d'où ? – Je suis de Paris.", "hint": "Je suis d'Erfurt. / Tu es où ? = Wo bist du?", "page": 182}, {"id": "b81bb8b3d", "fr": "Qu'est-ce qu'il y a … ?", "de": "Was gibt es …?", "ph": "[kɛskilja]", "ex": "Qu'est-ce qu'il y a ici ?", "hint": "", "page": 182}, {"id": "b46bf91e7", "fr": "il y a", "de": "es gibt", "ph": "[ilja]", "ex": "Il y a six boulangeries ici.", "hint": "", "page": 182}, {"id": "b39bfc508", "fr": "la question", "de": "die Frage", "ph": "[lakɛstjɔ̃]", "ex": "", "hint": "engl. question", "page": 182}, {"id": "bf3d0fd9", "fr": "la réponse", "de": "die Antwort", "ph": "[laʀepɔ̃s]", "ex": "La réponse, c'est oui !", "hint": "", "page": 182}, {"id": "b53bbad7b", "fr": "la cathédrale", "de": "die Kathedrale, der Dom", "ph": "[lakatedʀal]", "ex": "", "hint": "engl. cathedral", "page": 182}, {"id": "b987a9ebc", "fr": "un / une", "de": "unbestimmter Artikel im Singular", "ph": "[œ̃ / yn]", "ex": "Gabin est un garçon.", "hint": "", "page": 182}, {"id": "bc5e698cb", "fr": "des", "de": "unbestimmter Artikel im Plural", "ph": "[de]", "ex": "Ce sont des garçons. (Das sind Jungen.)", "hint": "wird nicht übersetzt", "page": 182}, {"id": "b5105cd73", "fr": "comme", "de": "wie, hier: wie z. B.", "ph": "[kɔm]", "ex": "Il y a des cinémas, comme le « Rex ».", "hint": "", "page": 182}, {"id": "b33d09e7", "fr": "la gare", "de": "der Bahnhof", "ph": "[lagaʀ]", "ex": "Voilà la gare.", "hint": "", "page": 182}, {"id": "bb528683", "fr": "par exemple / p. ex.", "de": "zum Beispiel / z. B.", "ph": "[paʀɛgzɑ̃pl]", "ex": "", "hint": "engl. for example", "page": 182}, {"id": "bdf594433", "fr": "pour", "de": "für", "ph": "[puʀ]", "ex": "Le chocolat, c'est pour moi ?", "hint": "", "page": 182}, {"id": "bf1571848", "fr": "le / la fan", "de": "der Fan", "ph": "[lə/lafan]", "ex": "Le stade, c'est pour les fans de sport.", "hint": "", "page": 182}, {"id": "b85897cf5", "fr": "la science", "de": "die Wissenschaft", "ph": "[lasjɑ̃s]", "ex": "", "hint": "engl. science", "page": 182}, {"id": "bd7261daf", "fr": "le / la fan de sciences", "de": "der Wissenschaftsfan", "ph": "[lə/lafandəsjɑ̃s]", "ex": "Léa est une fan de sciences.", "hint": "zusammengesetzte Nomen oft mit de: la fan de nature, le magasin de drones", "page": 182}, {"id": "b16ffffef", "fr": "le magasin", "de": "das Geschäft, der Laden", "ph": "[ləmagazɛ̃]", "ex": "Dans un centre commercial, il y a des magasins.", "hint": "", "page": 182}, {"id": "bca10f4d9", "fr": "le centre commercial", "de": "das Einkaufszentrum", "ph": "[ləsɑ̃tʀəkɔmɛʀsjal]", "ex": "", "hint": "", "page": 182}, {"id": "b9100fd4", "fr": "la boulangerie", "de": "die Bäckerei", "ph": "[labulɑ̃ʒʀi]", "ex": "", "hint": "", "page": 182}, {"id": "b2e3baf44", "fr": "en plus", "de": "außerdem", "ph": "[ɑ̃plys]", "ex": "Il est sympa. En plus, il est cool !", "hint": "", "page": 182}, {"id": "b67482f53", "fr": "entre", "de": "zwischen", "ph": "[ɑ̃tʀ]", "ex": "C'est entre la tour et le parc.", "hint": "", "page": 183}, {"id": "b163f1cc3", "fr": "en cours", "de": "im Unterricht", "ph": "[ɑ̃kuʀ]", "ex": "Je suis en cours de français.", "hint": "", "page": 183}, {"id": "b58bc6d34", "fr": "le français", "de": "Französisch, die französische Sprache", "ph": "[ləfʀɑ̃sɛ]", "ex": "Le français, c'est cool !", "hint": "", "page": 183}, {"id": "bba1c2584", "fr": "Qu'est-ce que c'est ?", "de": "Was ist das?", "ph": "[kɛskəsɛ]", "ex": "La Coulée verte, qu'est-ce que c'est ?", "hint": "", "page": 183}, {"id": "b7dfbfe2b", "fr": "un alphabet", "de": "ein Alphabet", "ph": "[ɛ̃nalfabɛ]", "ex": "A, B, C… c'est l'alphabet.", "hint": "", "page": 183}, {"id": "b61cbced1", "fr": "C'est terminé !", "de": "hier: Das war's!", "ph": "[sɛtɛʀmine]", "ex": "", "hint": "wörtlich: „Es ist beendet!“; ≠ C'est parti !", "page": 183}, {"id": "b44115d6f", "fr": "Comment on dit … ?", "de": "Wie sagt man …?", "ph": "[kɔmɑ̃ɔ̃di]", "ex": "Comment on dit « die Katze » en français ?", "hint": "", "page": 183}, {"id": "b344c38af", "fr": "On dit …", "de": "Man sagt …", "ph": "[ɔ̃di]", "ex": "On dit « le chat ».", "hint": "", "page": 183}, {"id": "bec4b8cb", "fr": "Comment on écrit … ?", "de": "Wie schreibt man …?", "ph": "[kɔmɑ̃ɔ̃nekʀi]", "ex": "Comment on écrit « merci » ?", "hint": "", "page": 183}, {"id": "bcd586ef1", "fr": "On écrit …", "de": "Man schreibt …", "ph": "[ɔ̃nekʀi]", "ex": "On écrit M-E-R-C-I.", "hint": "", "page": 183}, {"id": "b69cb59d4", "fr": "en français / en allemand", "de": "auf Französisch / Deutsch", "ph": "[ɑ̃fʀɑ̃sɛ / ɑ̃nalmɑ̃]", "ex": "En français, on dit « merci ».", "hint": "", "page": 183}, {"id": "b5ec8e3da", "fr": "l'allemand", "de": "Deutsch, die deutsche Sprache", "ph": "[lalmɑ̃]", "ex": "L'allemand, c'est un peu compliqué.", "hint": "m.", "page": 183}, {"id": "b123e5f5e", "fr": "le cahier", "de": "das Heft", "ph": "[ləkaje]", "ex": "Ce sont les cahiers de Jeanne.", "hint": "", "page": 183}, {"id": "bf34f7a8f", "fr": "le stylo", "de": "der Stift, der Kugelschreiber", "ph": "[ləstilo]", "ex": "C'est un stylo ? (Ist das ein Stift?)", "hint": "", "page": 183}, {"id": "b463e7218", "fr": "la feuille", "de": "das Blatt", "ph": "[lafœj]", "ex": "Dans un cahier, il y a des feuilles.", "hint": "", "page": 183}]</script>
+<script>
+(function(){
+'use strict';
+var BASE=JSON.parse(document.getElementById('vocab').textContent);
+var KEY='vokabeltrainer-v1';
+var DAY=86400000, IV={1:0,2:1,3:3,4:7,5:14};
+var S=defaults(), storageOk=true, tab='start', nsub='text', hasSample=false, incoming=null;
+var sess=null, pending=[];
+
+function defaults(){return {custom:[],prog:{},set:{dir:'mix',area:'all',size:10}};}
+function load(){
+  try{
+    localStorage.setItem('vt-test','1');localStorage.removeItem('vt-test');
+    var r=localStorage.getItem(KEY);
+    if(r){var o=JSON.parse(r);var d=defaults();S={custom:Array.isArray(o.custom)?o.custom:[],prog:o.prog&&typeof o.prog==='object'?o.prog:{},set:Object.assign(d.set,o.set||{})};}
+  }catch(e){storageOk=false;}
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){storageOk=false;}}
+
+var $=function(s,r){return (r||document).querySelector(s);};
+function h(tag,props){
+  var e=document.createElement(tag);
+  if(props){Object.keys(props).forEach(function(k){
+    var v=props[k];
+    if(v==null||v===false)return;
+    if(k==='class')e.className=v;
+    else if(k==='text')e.textContent=v;
+    else if(k==='on'){Object.keys(v).forEach(function(ev){e.addEventListener(ev,v[ev]);});}
+    else if(v===true)e.setAttribute(k,'');
+    else e.setAttribute(k,v);
+  });}
+  for(var i=2;i<arguments.length;i++){add(e,arguments[i]);}
+  return e;
+}
+function add(e,c){
+  if(c==null||c===false)return;
+  if(Array.isArray(c)){c.forEach(function(x){add(e,x);});return;}
+  e.append(c.nodeType?c:document.createTextNode(String(c)));
+}
+function btn(text,cls,fn,extra){return h('button',Object.assign({type:'button',class:'btn '+(cls||''),text:text,on:{click:fn}},extra||{}));}
+function toast(t){
+  var el=$('#toast');el.textContent=t;el.hidden=false;
+  clearTimeout(toast.t);toast.t=setTimeout(function(){el.hidden=true;},2600);
+}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+
+/* ---------- Daten ---------- */
+function all(){return BASE.concat(S.custom);}
+function inArea(v,a){return a==='all'||(a==='custom'?!!v.custom:String(v.page)===a);}
+function boxOf(id){return (S.prog[id]&&S.prog[id].b)||0;}
+function noType(v){return /…|\.\.\.|\+|Name/.test(v.fr)||/^(un)?bestimmter/i.test(v.de);}
+var GINFO={m:{c:'m',t:'männlich · le'},f:{c:'f',t:'weiblich · la'},mf:{c:'x',t:'männlich · le / weiblich · la'},mp:{c:'m',t:'Plural · männlich · les'},fp:{c:'f',t:'Plural · weiblich · les'}};
+function genderOf(v){
+  if(v.g&&GINFO[v.g])return v.g;
+  var fr=v.fr.trim(),hint=v.hint||'';
+  if(/artikel/i.test(v.de))return '';
+  if(fr.indexOf(' / ')>-1){
+    if(/^le \/ la /i.test(fr)||/^l'\S+ \/ l'\S+/i.test(fr)||/^mon ami \/ mon amie/i.test(fr))return 'mf';
+    return '';
+  }
+  if(/^les /i.test(fr))return /\bm\. pl\./.test(hint)?'mp':/\bf\. pl\./.test(hint)?'fp':'';
+  if(/^le /i.test(fr))return 'm';
+  if(/^la /i.test(fr))return 'f';
+  if(/^l'/i.test(fr))return /\bm\./.test(hint)&&!/\bf\./.test(hint)?'m':/\bf\./.test(hint)&&!/\bm\./.test(hint)?'f':'';
+  return '';
+}
+function gClass(v){var g=genderOf(v);return g?' g-'+GINFO[g].c:'';}
+function gBadge(v){var g=genderOf(v);return g?h('span',{class:'gb gb-'+GINFO[g].c,text:GINFO[g].t}):null;}
+function norm(s){
+  return String(s).normalize('NFC').toLowerCase().replace(/[’‘´`]/g,"'").replace(/[«»„“”"]/g,'')
+    .replace(/[  ]/g,' ').replace(/\s+([?!:;,.])/g,'$1').replace(/\s+/g,' ').trim().replace(/[.!?]+$/,'').trim();
+}
+function strip(s){return s.normalize('NFD').replace(/[̀-ͯ]/g,'');}
+function noArt(s){var r=s.replace(/^(le |la |les |un |une |des |l')/,'');return r;}
+function variants(fr){
+  var s=fr.replace(/\s*\(.*?\)\s*/g,' ').trim();
+  var parts=s.split(/\s+\/\s+/).map(function(x){return x.trim();});
+  var out=[s].concat(parts);
+  if(parts.length===2){var a=parts[0].split(' '),b=parts[1].split(' ');if(a.length===1&&b.length>=2)out.push(a[0]+' '+b.slice(1).join(' '));}
+  return out;
+}
+function check(v,input){
+  var n=norm(input);if(!n)return 'empty';
+  var vs=variants(v.fr).map(norm);
+  if(vs.indexOf(n)>-1)return 'ok';
+  if(vs.some(function(x){return strip(x)===strip(n);}))return 'accent';
+  if(vs.some(function(x){var a=noArt(x),b=noArt(n);return a&&a!==x&&a===b;}))return 'article';
+  return 'bad';
+}
+function grade(id,ok){
+  var p=S.prog[id]||{b:0};
+  var b=ok?Math.min(5,Math.max(2,(p.b||0)+1)):1;
+  S.prog[id]={b:b,d:Date.now()+IV[b]*DAY};
+}
+function buildQueue(mode,force){
+  var now=Date.now();
+  var pool=all().filter(function(v){return inArea(v,S.set.area);});
+  if(mode==='type')pool=pool.filter(function(v){return !noType(v);});
+  var due=force?pool.slice():pool.filter(function(v){var p=S.prog[v.id];return !p||p.d<=now;});
+  shuffle(due);
+  var rank=function(v){var b=boxOf(v.id);return b===0?1.5:b;};
+  due.sort(function(a,b){return rank(a)-rank(b);});
+  if(S.set.size)due=due.slice(0,S.set.size);
+  shuffle(due);
+  return due.map(function(v){
+    var dir=S.set.dir==='mix'?(Math.random()<.5?'fd':'df'):S.set.dir;
+    return {v:v,dir:dir};
+  });
+}
+function speakText(fr){return fr.replace(/\s*\+\s*Name/g,'').replace(/…/g,'').split(' / ')[0];}
+function speak(t){
+  try{var u=new SpeechSynthesisUtterance(speakText(t));u.lang='fr-FR';u.rate=.9;window.speechSynthesis.cancel();window.speechSynthesis.speak(u);}catch(e){}
+}
+var HAS_TTS=('speechSynthesis' in window)&&('SpeechSynthesisUtterance' in window);
+function spk(fr){
+  if(!HAS_TTS)return null;
+  var b=h('button',{type:'button',class:'spk','aria-label':'Aussprache anhören',on:{click:function(ev){ev.stopPropagation();speak(fr);}}});
+  b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+  return b;
+}
+function seg(label,opts,cur,fn){
+  var wrap=h('div',{class:'field'},h('span',{class:'label',text:label}));
+  var g=h('div',{class:'seg',role:'radiogroup','aria-label':label});
+  opts.forEach(function(o){
+    g.append(h('button',{type:'button',role:'radio','aria-checked':String(o[0]===cur),text:o[1],on:{click:function(){fn(o[0]);}}}));
+  });
+  wrap.append(g);return wrap;
+}
+
+/* ---------- Tabs ---------- */
+function renderTab(keep){
+  var m=$('#main');var top=m.scrollTop;
+  m.replaceChildren();
+  document.querySelectorAll('#tabs button').forEach(function(b){b.setAttribute('aria-current',b.dataset.tab===tab?'page':'false');});
+  if(incoming)m.append(incomingPanel());
+  if(tab==='start')viewStart(m);else if(tab==='list')viewList(m);else viewNew(m);
+  m.scrollTop=keep?top:0;
+}
+document.querySelectorAll('#tabs button').forEach(function(b){
+  b.addEventListener('click',function(){tab=b.dataset.tab;renderTab(false);});
+});
+
+function viewStart(m){
+  var now=Date.now();
+  var pool=all().filter(function(v){return inArea(v,S.set.area);});
+  var nNew=pool.filter(function(v){return !S.prog[v.id];}).length;
+  var nDue=pool.filter(function(v){return S.prog[v.id]&&S.prog[v.id].d<=now;}).length;
+  var total=nNew+nDue, force=total===0;
+  var round=S.set.size?Math.min(total,S.set.size):total;
+  m.append(h('section',{class:'panel hero'},
+    h('p',{class:'eyebrow',text:force?'Alles erledigt':'Vokabeln in dieser Runde'}),
+    h('div',{class:'big',text:String(force?0:round)}),
+    h('p',{class:'muted',text:force?'Heute ist nichts mehr fällig. Du kannst trotzdem üben.':nNew+' neu, '+nDue+' zum Wiederholen'}),
+    h('div',{class:'row'},
+      btn('Karteikarten','',function(){startSession('card',force);}),
+      btn('Tippen','ghost',function(){startSession('type',force);}))));
+
+  var pages=[];BASE.forEach(function(v){if(pages.indexOf(v.page)<0)pages.push(v.page);});
+  pages.sort();
+  var sel=h('select',{id:'area','aria-label':'Bereich',on:{change:function(){S.set.area=sel.value;save();renderTab(true);}}});
+  sel.append(h('option',{value:'all',text:'Alle ('+all().length+')'}));
+  pages.forEach(function(p){var n=BASE.filter(function(v){return v.page===p;}).length;sel.append(h('option',{value:String(p),text:'Seite '+p+' ('+n+')'}));});
+  if(S.custom.length)sel.append(h('option',{value:'custom',text:'Eigene ('+S.custom.length+')'}));
+  sel.value=S.set.area;
+  if(sel.value!==S.set.area){S.set.area='all';sel.value='all';}
+
+  var ds=h('section',{class:'panel'},h('h2',{text:'Einstellungen'}),
+    seg('Richtung bei Karteikarten',[['fd','Franz. → Dt.'],['df','Dt. → Franz.'],['mix','Gemischt']],S.set.dir,function(v){S.set.dir=v;save();renderTab(true);}),
+    h('div',{class:'field'},h('label',{for:'area',text:'Bereich'}),sel),
+    seg('Karten pro Runde',[[10,'10'],[20,'20'],[0,'Alle']],S.set.size,function(v){S.set.size=v;save();renderTab(true);}),
+    h('p',{class:'note',text:'Beim Tippen schreibst du immer Französisch.'}));
+  m.append(ds);
+
+  var mast=pool.filter(function(v){return boxOf(v.id)>=4;}).length;
+  var mid=pool.filter(function(v){var b=boxOf(v.id);return b>=1&&b<=3;}).length;
+  var neu=pool.length-mast-mid, pc=function(n){return pool.length?(n/pool.length*100):0;};
+  m.append(h('section',{class:'panel'},h('h2',{text:'Fortschritt'}),
+    h('p',{class:'muted',style:'margin:0',text:mast+' von '+pool.length+' sicher gelernt'}),
+    h('div',{class:'bar',role:'img','aria-label':mast+' sicher, '+mid+' in Übung, '+neu+' neu'},
+      h('i',{class:'s-top',style:'width:'+pc(mast)+'%'}),h('i',{class:'s-mid',style:'width:'+pc(mid)+'%'}),h('i',{class:'s-new',style:'width:'+pc(neu)+'%'})),
+    h('div',{class:'legend'},
+      h('span',null,h('i',{class:'dot top'}),'Sicher ',h('b',{text:String(mast)})),
+      h('span',null,h('i',{class:'dot mid'}),'In Übung ',h('b',{text:String(mid)})),
+      h('span',null,h('i',{class:'dot'}),'Neu ',h('b',{text:String(neu)}))),
+    h('p',{class:'note',text:'Richtig gewusste Karten kommen später wieder, falsche schon in der nächsten Runde.'})));
+  if(!storageOk)m.append(h('div',{class:'msg warn',text:'Der Fortschritt kann auf diesem Gerät nicht gespeichert werden. Nutze unter „Neu“ die Sicherung.'}));
+}
+
+function boxTag(id){
+  var b=boxOf(id);
+  return h('span',{class:'tag'+(b>=4?' top':b>=1?' mid':''),text:b===0?'Neu':b>=4?'Sicher':'Stufe '+b});
+}
+function viewList(m){
+  var q=h('input',{type:'search',id:'q',placeholder:'Suchen (Französisch oder Deutsch)','aria-label':'Suchen',autocomplete:'off',autocapitalize:'off',spellcheck:'false'});
+  var count=h('p',{class:'muted',style:'margin:0 4px'});
+  var box=h('section',{class:'panel',style:'padding:6px 16px'});
+  m.append(q,count,box);
+  function fill(){
+    var t=strip(norm(q.value));
+    var list=all().filter(function(v){return !t||strip(norm(v.fr)).indexOf(t)>-1||strip(norm(v.de)).indexOf(t)>-1;});
+    count.textContent=list.length+' Vokabeln';
+    box.replaceChildren();
+    if(!list.length){box.append(h('p',{class:'muted',text:'Nichts gefunden.'}));return;}
+    list.forEach(function(v){
+      var det=h('div',{class:'detail',hidden:true});
+      var gb=gBadge(v);if(gb)det.append(h('div',null,gb));
+      if(v.ph)det.append(h('span',{class:'ipa muted',text:v.ph}));
+      if(v.ex)det.append(h('span',{text:v.ex}));
+      if(v.hint)det.append(h('span',{class:'muted',text:v.hint}));
+      det.append(h('span',{class:'muted',text:v.custom?'Eigene Vokabel':'Seite '+v.page}));
+      if(v.custom)det.append(h('div',{class:'row',style:'margin-top:6px'},btn('Löschen','bad small',function(ev){
+        var b=ev.currentTarget;
+        if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Wirklich löschen?';return;}
+        S.custom=S.custom.filter(function(x){return x.id!==v.id;});delete S.prog[v.id];save();fill();toast('Gelöscht');
+      })));
+      var row=h('button',{type:'button','aria-expanded':'false',on:{click:function(){var o=det.hidden;det.hidden=!o;row.setAttribute('aria-expanded',String(o));}}},
+        h('div',{class:'txt'},h('div',{class:'fr'+gClass(v),text:v.fr}),h('div',{class:'de',text:v.de})),boxTag(v.id));
+      var wrap=h('div',{class:'item'},h('div',{style:'display:flex;align-items:center;gap:8px'},h('div',{style:'flex:1;min-width:0'},row),spk(v.fr)),det);
+      box.append(wrap);
+    });
+  }
+  q.addEventListener('input',fill);
+  fill();
+}
+
+/* ---------- Lernrunde ---------- */
+function startSession(mode,force){
+  var q=buildQueue(mode,force);
+  if(!q.length&&!force){q=buildQueue(mode,true);force=true;}
+  if(!q.length){toast('Keine passenden Vokabeln in diesem Bereich.');return;}
+  sess={mode:mode,force:force,q:q,i:0,right:0,wrong:[],revealed:false,answered:null};
+  $('#session').hidden=false;document.body.classList.add('noscroll');drawSession();
+}
+function closeSession(){sess=null;$('#session').hidden=true;document.body.classList.remove('noscroll');renderTab(true);}
+function topBar(label,pct){
+  return h('div',{class:'top'},
+    h('button',{type:'button',class:'x','aria-label':'Runde beenden',text:'✕',on:{click:closeSession}}),
+    h('div',{class:'prog'},h('small',{text:label}),h('div',{class:'track'},h('i',{style:'width:'+pct+'%'}))));
+}
+function drawSession(){
+  var el=$('#session');el.replaceChildren();
+  if(sess.i>=sess.q.length){drawEnd(el);return;}
+  el.append(topBar('Karte '+(sess.i+1)+' von '+sess.q.length,sess.i/sess.q.length*100));
+  var st=h('div',{class:'stage'});el.append(st);
+  if(sess.mode==='card')drawCard(st);else drawType(st);
+}
+function record(ok){
+  var it=sess.q[sess.i];
+  if(it.retry)return;
+  grade(it.v.id,ok);
+  if(ok)sess.right++;
+  else{sess.wrong.push(it.v);sess.q.push({v:it.v,dir:it.dir,retry:true});}
+  save();
+}
+function next(){sess.i++;sess.revealed=false;sess.answered=null;drawSession();}
+
+function drawCard(st){
+  var it=sess.q[sess.i],v=it.v,fd=it.dir==='fd';
+  var front=fd?v.fr:v.de,back=fd?v.de:v.fr;
+  var reveal=function(){if(!sess.revealed){sess.revealed=true;drawSession();}};
+  var g=genderOf(v),gc=g?GINFO[g].c:'';
+  var frShown=fd||sess.revealed;
+  var card=h('div',{class:'card'+(frShown&&(gc==='m'||gc==='f')?' cg-'+gc:''),role:'button',tabindex:'0','aria-label':sess.revealed?'Karte':'Karte umdrehen',on:{click:reveal,keydown:function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();reveal();}}}},
+    h('p',{class:'eyebrow',text:fd?'Französisch':'Deutsch'}),
+    h('div',{class:'word'+(fd?gClass(v):''),text:front}),
+    fd?gBadge(v):null,
+    fd?spk(v.fr):null);
+  if(sess.revealed){
+    card.append(h('div',{class:'rule'}),h('div',{class:'word'+(!fd?gClass(v):''),text:back}));
+    if(!fd){card.append(gBadge(v));card.append(spk(v.fr));}
+    if(v.ph)card.append(h('div',{class:'ph ipa',text:v.ph}));
+    if(v.ex)card.append(h('div',{class:'ex',text:v.ex}));
+    if(v.hint)card.append(h('div',{class:'hint',text:v.hint}));
+  }else card.append(h('div',{class:'tap',text:'Tippen zum Umdrehen'}));
+  st.append(card);
+  if(sess.revealed){
+    st.append(h('div',{class:'actions'},
+      btn('Nochmal','bad',function(){record(false);next();}),
+      btn('Gewusst','good',function(){record(true);next();})));
+  }
+}
+var ACC=['é','è','ê','à','â','ç','î','ô','û','ù','œ','«','»'];
+function ins(inp,ch){
+  var s=inp.selectionStart==null?inp.value.length:inp.selectionStart,e=inp.selectionEnd==null?s:inp.selectionEnd;
+  inp.value=inp.value.slice(0,s)+ch+inp.value.slice(e);
+  var p=s+ch.length;try{inp.setSelectionRange(p,p);}catch(x){}inp.focus();
+}
+var MSG={accent:'Fast richtig. Achte auf die Akzente.',article:'Fast richtig. Der Artikel fehlt.',bad:'Leider nicht richtig.'};
+function drawType(st){
+  var it=sess.q[sess.i],v=it.v,ans=sess.answered;
+  st.append(h('div',{class:'card'},h('p',{class:'eyebrow',text:'Wie heißt das auf Französisch?'}),h('div',{class:'word',text:v.de})));
+  var inp=h('input',{type:'text',id:'ans',class:'answer',autocomplete:'off',autocapitalize:'off',autocorrect:'off',spellcheck:'false',lang:'fr',enterkeyhint:'done',placeholder:'Auf Französisch …','aria-label':'Antwort auf Französisch',readonly:!!ans});
+  if(ans)inp.value=ans.input;
+  st.append(inp);
+  function doCheck(){
+    var res=check(v,inp.value);
+    if(res==='empty'){toast('Schreibe zuerst eine Antwort.');return;}
+    sess.answered={res:res,input:inp.value};
+    record(res==='ok');
+    drawSession();
+  }
+  if(!ans){
+    var acc=h('div',{class:'accents'});
+    ACC.forEach(function(ch){acc.append(h('button',{type:'button',text:ch,'aria-label':'Zeichen '+ch,on:{pointerdown:function(ev){ev.preventDefault();},click:function(){ins(inp,ch);}}}));});
+    st.append(acc,btn('Prüfen','',doCheck,{style:'min-height:56px'}));
+    inp.addEventListener('keydown',function(ev){if(ev.key==='Enter'){ev.preventDefault();doCheck();}});
+    setTimeout(function(){try{inp.focus();}catch(e){}},30);
+  }else{
+    var ok=ans.res==='ok';
+    var fb=h('div',{class:'fb '+(ok?'ok':'no')},
+      h('strong',{text:ok?'Richtig!':MSG[ans.res]}),
+      h('span',{class:'right'+gClass(v),text:v.fr}),gBadge(v));
+    if(!ok){fb.append(h('span',{class:'you',text:'Du hast geschrieben: '+ans.input}));}
+    if(v.ex)fb.append(h('span',{class:'you',text:v.ex}));
+    var sp=spk(v.fr);if(sp)fb.append(h('div',{style:'margin-top:8px;display:flex;justify-content:center'},sp));
+    st.append(fb);
+    var nb=btn('Weiter','',next,{style:'min-height:56px',id:'nextbtn'});
+    st.append(nb);
+    setTimeout(function(){try{nb.focus();}catch(e){}},30);
+  }
+}
+function drawEnd(el){
+  var n=sess.q.filter(function(x){return !x.retry;}).length;
+  el.append(topBar('Fertig',100));
+  var st=h('div',{class:'stage'});
+  var list=h('ul',{class:'wronglist'});
+  sess.wrong.forEach(function(v){list.append(h('li',null,h('b',{text:v.fr}),h('span',{class:'muted',text:v.de})));});
+  var panel=h('div',{class:'panel end'},
+    h('p',{class:'eyebrow',text:'Runde geschafft'}),
+    h('div',{class:'big',text:sess.right+' von '+n}),
+    h('p',{class:'muted',text:sess.wrong.length?'Diese Karten kommen bald wieder:':'Alles richtig. Stark!'}),
+    sess.wrong.length?list:null);
+  st.append(panel,
+    btn('Noch eine Runde','',function(){var m=sess.mode;startSession(m,false);}),
+    btn('Zur Startseite','ghost',closeSession));
+  el.append(st);
+}
+
+/* ---------- Neue Vokabeln ---------- */
+var samplePromise=null;
+function getSample(){
+  if(!samplePromise)samplePromise=(async function(){
+    try{if(typeof claude==='undefined'||!claude||!claude.use)return null;return await claude.use('sample');}catch(e){return null;}
+  })();
+  return samplePromise;
+}
+var PROMPT='Du siehst Fotos von Vokabelseiten aus einem Französischbuch (Französisch–Deutsch). Lies alle Vokabeleinträge ab und antworte NUR mit einem JSON-Array, ohne weiteren Text und ohne Codeblock. Jedes Element hat die Felder fr (französisches Wort oder Wendung, mit Artikel wie im Buch), de (deutsche Bedeutung), ph (Lautschrift in eckigen Klammern wie im Buch, sonst leer), ex (Beispielsatz aus der rechten Spalte, sonst leer), hint (Zusatz wie fam., m. pl., sonst leer). Übernimm nur echte Vokabeleinträge, keine Überschriften, Landeskunde-Kästen, Gebärdensprache, Abkürzungslisten oder Grammatikkästen. Schreibe Akzente und Sonderzeichen genau. Keine Dopplungen.';
+var CLAUDE_PROMPT='Lies die Vokabeln aus diesen Fotos ab. Gib sie als reinen Text aus, eine Vokabel pro Zeile, in diesem Format: französisch ; deutsch ; Aussprache ; Beispielsatz ; Hinweis. Nur Vokabeleinträge, keine Überschriften oder Landeskunde.';
+function cleanItem(o){
+  if(!o)return null;
+  var f=function(s){return String(s==null?'':s).replace(/\s+/g,' ').trim();};
+  var fr=f(o.fr),de=f(o.de);
+  if(!fr||!de)return null;
+  return {fr:fr,de:de,ph:f(o.ph),ex:f(o.ex),hint:f(o.hint)};
+}
+function parseText(t){
+  t=String(t||'').trim();if(!t)return [];
+  var a=t.indexOf('[{'),b=t.lastIndexOf('}]');
+  if(a>-1&&b>a){
+    try{var arr=JSON.parse(t.slice(a,b+2));if(Array.isArray(arr))return arr.map(cleanItem).filter(Boolean);}catch(e){}
+  }
+  var out=[];
+  t.split(/\r?\n/).forEach(function(line){
+    var l=line.trim();if(!l)return;
+    var c=l.split(/\s*[;|\t]\s*/);
+    if(c.length<2)return;
+    if(/^franz/i.test(c[0])&&/^deutsch/i.test(c[1]))return;
+    var it=cleanItem({fr:c[0],de:c[1],ph:c[2],ex:c[3],hint:c[4]});
+    if(it)out.push(it);
+  });
+  return out;
+}
+function shrink(file){
+  return new Promise(function(res,rej){
+    var url=URL.createObjectURL(file),img=new Image();
+    img.onload=function(){
+      var r=Math.min(1,1800/Math.max(img.width,img.height));
+      var c=document.createElement('canvas');c.width=Math.round(img.width*r);c.height=Math.round(img.height*r);
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);
+      c.toBlob(function(b){b?res(b):rej(new Error('blob'));},'image/jpeg',.85);
+    };
+    img.onerror=function(){URL.revokeObjectURL(url);rej(new Error('img'));};
+    img.src=url;
+  });
+}
+function copyText(t,ta){
+  function fb(){if(ta){ta.hidden=false;ta.focus();ta.select();}toast('Bitte den markierten Text kopieren');}
+  try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){toast('Kopiert');},fb);return;}}catch(e){}
+  fb();
+}
+var reviewHost=null;
+function openReview(items){
+  var ex={};all().forEach(function(v){ex[norm(v.fr)+'|'+norm(v.de)]=1;});
+  var seen={};
+  pending=items.map(function(it){
+    var k=norm(it.fr)+'|'+norm(it.de),dup=!!ex[k]||!!seen[k];seen[k]=1;
+    return Object.assign({keep:!dup,dup:dup},it);
+  });
+  drawReview();
+}
+function drawReview(){
+  if(!reviewHost)return;
+  reviewHost.replaceChildren();
+  if(!pending.length)return;
+  var panel=h('section',{class:'panel'},h('h2',{text:'Prüfen und hinzufügen'}),
+    h('p',{class:'note',style:'margin:0 0 6px',text:'Korrigiere Fehler direkt hier. Abgewählte Zeilen werden nicht übernommen.'}));
+  var addb=btn('','',doAdd);
+  function upd(){var n=pending.filter(function(p){return p.keep;}).length;addb.textContent=n+' Vokabeln hinzufügen';addb.disabled=n===0;}
+  pending.forEach(function(p){
+    var cb=h('input',{type:'checkbox','aria-label':'Übernehmen',checked:p.keep,on:{change:function(){p.keep=cb.checked;upd();}}});
+    var fr=h('input',{type:'text',value:p.fr,'aria-label':'Französisch',autocapitalize:'off',spellcheck:'false',on:{input:function(){p.fr=fr.value;}}});
+    var de=h('input',{type:'text',value:p.de,'aria-label':'Deutsch',on:{input:function(){p.de=de.value;}}});
+    panel.append(h('div',{class:'rev'},cb,h('div',{class:'cols'},fr,de,p.dup?h('span',{class:'tag',text:'schon vorhanden'}):null)));
+  });
+  upd();
+  panel.append(h('div',{class:'row',style:'margin-top:14px'},addb,btn('Verwerfen','ghost',function(){pending=[];drawReview();})));
+  reviewHost.append(panel);
+}
+function newId(){return 'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
+function doAdd(){
+  var n=0;
+  pending.forEach(function(p){
+    if(!p.keep)return;
+    var fr=p.fr.trim(),de=p.de.trim();if(!fr||!de)return;
+    S.custom.push({id:newId(),fr:fr,de:de,ph:p.ph||'',ex:p.ex||'',hint:p.hint||'',page:0,custom:true});n++;
+  });
+  save();pending=[];drawReview();toast(n+' Vokabeln hinzugefügt');
+}
+function viewNew(m){
+  var opts=[];if(hasSample)opts.push(['foto','Foto']);
+  opts.push(['text','Text'],['one','Einzeln'],['share','Teilen'],['backup','Sicherung']);
+  if(!hasSample&&nsub==='foto')nsub='text';
+  m.append(seg('Vokabeln pflegen',opts,nsub,function(v){nsub=v;pending=[];renderTab(false);}));
+  reviewHost=h('div',{style:'display:flex;flex-direction:column;gap:14px'});
+  if(nsub==='foto')subFoto(m);else if(nsub==='text')subText(m);else if(nsub==='one')subOne(m);else if(nsub==='share')subShare(m);else subBackup(m);
+  m.append(reviewHost);
+}
+function subFoto(m){
+  var files=[];
+  var status=h('p',{class:'note'});
+  var thumbs=h('div',{class:'thumbs'});
+  var go=btn('Vokabeln erkennen','',scan,{disabled:true});
+  var inp=h('input',{type:'file',id:'photos',class:'sr',accept:'image/*',multiple:true,on:{change:function(){
+    files=Array.prototype.slice.call(inp.files,0,6);
+    thumbs.replaceChildren();
+    files.forEach(function(f,i){thumbs.append(h('img',{src:URL.createObjectURL(f),alt:'Foto '+(i+1)}));});
+    go.disabled=files.length===0;
+    status.textContent=files.length>=6?'Es werden höchstens 6 Fotos auf einmal gelesen.':'';
+  }}});
+  var pick=h('label',{class:'btn soft',for:'photos',style:'display:flex;align-items:center;justify-content:center;text-align:center',text:'Fotos aufnehmen oder auswählen'});
+  var panel=h('section',{class:'panel'},h('h2',{text:'Seiten fotografieren'}),
+    h('p',{class:'muted',style:'margin:0 0 12px',text:'Fotografiere eine oder mehrere Vokabelseiten. Claude liest die Wörter ab und du prüfst sie, bevor sie in die Liste kommen.'}),
+    inp,pick,thumbs,go,status);
+  m.append(panel);
+  getSample().then(function(s){
+    if(!s){go.disabled=true;pick.setAttribute('aria-disabled','true');pick.style.opacity='.45';inp.disabled=true;
+      panel.append(h('div',{class:'msg warn',style:'margin-top:12px',text:'Die Foto-Erkennung ist in dieser Ansicht nicht verfügbar. Schicke die Fotos stattdessen an Claude und füge das Ergebnis unter „Text“ ein.'}));}
+  });
+  async function scan(){
+    var sample=await getSample();
+    if(!sample){return;}
+    go.disabled=true;status.textContent='Claude liest die Seiten. Das dauert etwa eine halbe Minute.';
+    try{
+      var lim=sample.limits?await sample.limits():null;
+      if(lim&&lim.images===false){status.textContent='Fotos können hier nicht gelesen werden. Nutze „Text“.';go.disabled=false;return;}
+      var blobs=await Promise.all(files.map(shrink));
+      var res=await sample(PROMPT,{images:blobs,cache:false});
+      var items=parseText(res.text);
+      if(!items.length){status.textContent='Es wurden keine Vokabeln erkannt. Versuche ein schärferes Foto.';}
+      else{status.textContent=(res.truncated?'Die Antwort wurde abgeschnitten. Fotografiere besser weniger Seiten auf einmal. ':'')+items.length+' Vokabeln erkannt. Bitte kurz prüfen.';openReview(items);}
+    }catch(e){
+      status.textContent=e&&e.code==='not_granted'?'Die Foto-Erkennung wurde nicht freigegeben.':e&&e.code==='rate_limited'?'Gerade zu viele Anfragen. Versuche es in einer Minute noch einmal.':'Das hat nicht geklappt. Versuche es mit weniger oder schärferen Fotos.';
+    }
+    go.disabled=files.length===0;
+  }
+}
+function subText(m){
+  var ta=h('textarea',{id:'bulk',placeholder:'le chat ; die Katze ; [ləʃa] ; J’aime les chats.',autocapitalize:'off',spellcheck:'false','aria-label':'Vokabeln als Text'});
+  var info=h('p',{class:'note'});
+  var cp=h('textarea',{readonly:true,'aria-label':'Vorlage für Claude',style:'min-height:110px;margin-top:8px'});
+  cp.value=CLAUDE_PROMPT;
+  m.append(h('section',{class:'panel'},h('h2',{text:'Text einfügen'}),
+    h('p',{class:'muted',style:'margin:0 0 12px',text:'Eine Vokabel pro Zeile: französisch ; deutsch ; Aussprache ; Beispielsatz. Aussprache und Beispiel sind freiwillig.'}),
+    ta,h('div',{class:'row',style:'margin-top:12px'},btn('Prüfen','',function(){
+      var items=parseText(ta.value);
+      if(!items.length){info.textContent='Keine Vokabeln erkannt. Schreibe pro Zeile: französisch ; deutsch';return;}
+      info.textContent=items.length+' Vokabeln erkannt.';openReview(items);
+    })),info),
+    h('section',{class:'panel'},h('h2',{text:'Mit Claude im Chat'}),
+      h('p',{class:'muted',style:'margin:0',text:'Fotos an Claude schicken und diese Vorlage dazuschreiben. Die Antwort hier oben einfügen.'}),
+      cp,h('div',{class:'row',style:'margin-top:12px'},btn('Vorlage kopieren','soft',function(){copyText(CLAUDE_PROMPT,cp);}))));
+}
+function subOne(m){
+  var fr=h('input',{type:'text',id:'one-fr',autocapitalize:'off',spellcheck:'false',lang:'fr'});
+  var de=h('input',{type:'text',id:'one-de'});
+  var ph=h('input',{type:'text',id:'one-ph',autocapitalize:'off',spellcheck:'false'});
+  var ex=h('input',{type:'text',id:'one-ex',autocapitalize:'off',lang:'fr'});
+  var gs=h('select',{id:'one-g'},h('option',{value:'',text:'automatisch (le / la / les)'}),h('option',{value:'m',text:'männlich'}),h('option',{value:'f',text:'weiblich'}));
+  var fld=function(id,l,inp){return h('div',{class:'field'},h('label',{for:id,text:l}),inp);};
+  m.append(h('section',{class:'panel'},h('h2',{text:'Eine Vokabel hinzufügen'}),
+    fld('one-fr','Französisch',fr),fld('one-g','Geschlecht',gs),fld('one-de','Deutsch',de),fld('one-ph','Aussprache (freiwillig)',ph),fld('one-ex','Beispielsatz (freiwillig)',ex),
+    btn('Hinzufügen','',function(){
+      var a=fr.value.trim(),b=de.value.trim();
+      if(!a||!b){toast('Französisch und Deutsch ausfüllen.');return;}
+      var nv={id:newId(),fr:a,de:b,ph:ph.value.trim(),ex:ex.value.trim(),hint:'',page:0,custom:true};if(gs.value)nv.g=gs.value;S.custom.push(nv);save();
+      fr.value=de.value=ph.value=ex.value='';fr.focus();toast('Hinzugefügt');
+    })));
+}
+function subBackup(m){
+  var json=function(){return JSON.stringify({app:'vokabeltrainer',v:1,custom:S.custom,prog:S.prog,set:S.set});};
+  var out=h('textarea',{readonly:true,hidden:true,'aria-label':'Sicherung'});
+  var inn=h('textarea',{id:'restore','aria-label':'Sicherung einfügen',placeholder:'Sicherung hier einfügen'});
+  var info=h('p',{class:'note'});
+  m.append(h('section',{class:'panel'},h('h2',{text:'Sichern'}),
+    h('p',{class:'muted',style:'margin:0 0 12px',text:'Eigene Vokabeln und Lernstand liegen nur auf diesem Gerät. Kopiere die Sicherung und hebe sie auf, zum Beispiel in einer Notiz.'}),
+    out,h('div',{class:'sharebox'},linkTools('backup',function(){return {k:'backup',custom:S.custom,prog:S.prog,set:S.set};},'Lernstand als Link teilen'),btn('Sicherung als Text kopieren','soft',function(){out.value=json();copyText(out.value,out);})),
+    !storageOk?h('div',{class:'msg warn',style:'margin-top:12px',text:'Speichern ist hier gerade nicht möglich. Sichere deshalb nach jeder Runde.'}):null),
+    h('section',{class:'panel'},h('h2',{text:'Wiederherstellen'}),inn,
+      h('div',{class:'row',style:'margin-top:12px'},btn('Wiederherstellen','ghost',function(ev){
+        var b=ev.currentTarget;
+        var o;try{o=JSON.parse(inn.value);}catch(e){o=null;}
+        if(!o||o.app!=='vokabeltrainer'||!Array.isArray(o.custom)){info.textContent='Das ist keine gültige Sicherung.';return;}
+        if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Wirklich ersetzen?';info.textContent='Der aktuelle Lernstand wird ersetzt.';return;}
+        S={custom:o.custom.filter(function(v){return v&&v.id&&v.fr&&v.de;}),prog:o.prog||{},set:Object.assign(defaults().set,o.set||{})};
+        save();toast('Wiederhergestellt');tab='start';renderTab(false);
+      })),info),
+    h('section',{class:'panel'},h('h2',{text:'Zurücksetzen'}),
+      h('p',{class:'muted',style:'margin:0 0 12px',text:'Setzt nur den Lernstand zurück. Eigene Vokabeln bleiben.'}),
+      btn('Lernstand zurücksetzen','bad',function(ev){
+        var b=ev.currentTarget;
+        if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Wirklich zurücksetzen?';return;}
+        S.prog={};save();toast('Zurückgesetzt');tab='start';renderTab(false);
+      })));
+}
+
+/* ---------- Teilen, Links, Sicherung ---------- */
+function base(){return location.href.split('#')[0];}
+function b64u(bytes){
+  var s='';for(var i=0;i<bytes.length;i+=8192)s+=String.fromCharCode.apply(null,bytes.subarray(i,i+8192));
+  return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
+function unb64u(str){
+  str=str.replace(/-/g,'+').replace(/_/g,'/');while(str.length%4)str+='=';
+  var bin=atob(str),out=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)out[i]=bin.charCodeAt(i);return out;
+}
+async function pack(obj){
+  var raw=new TextEncoder().encode(JSON.stringify(obj));
+  if(typeof CompressionStream!=='undefined'){
+    try{
+      var cs=new CompressionStream('deflate-raw'),w=cs.writable.getWriter();w.write(raw);w.close();
+      return 'z'+b64u(new Uint8Array(await new Response(cs.readable).arrayBuffer()));
+    }catch(e){}
+  }
+  return 'j'+b64u(raw);
+}
+async function unpack(str){
+  var kind=str.charAt(0),bytes=unb64u(str.slice(1));
+  if(kind==='z'){
+    var ds=new DecompressionStream('deflate-raw'),w=ds.writable.getWriter();w.write(bytes);w.close();
+    bytes=new Uint8Array(await new Response(ds.readable).arrayBuffer());
+  }else if(kind!=='j')throw new Error('format');
+  return JSON.parse(new TextDecoder().decode(bytes));
+}
+function shareOrCopy(url,ta){
+  ta.value=url;
+  if(navigator.share){navigator.share({title:'Vokabeltrainer',url:url}).catch(function(e){if(!e||e.name!=='AbortError')copyText(url,ta);});return;}
+  copyText(url,ta);
+}
+function linkTools(kind,payloadFn,label){
+  var link=null;
+  var ta=h('textarea',{readonly:true,hidden:true,'aria-label':'Link',style:'min-height:90px'});
+  var b=btn(label,'',function(){if(link)shareOrCopy(link,ta);},{disabled:true});
+  pack(payloadFn()).then(function(p){link=base()+'#'+kind+'='+p;ta.value=link;b.disabled=false;}).catch(function(){b.textContent='Link nicht möglich';});
+  return [b,ta];
+}
+function subShare(m){
+  var n=S.custom.length;
+  m.append(h('section',{class:'panel'},h('h2',{text:'Vokabeln teilen'}),
+    h('p',{class:'muted',style:'margin:0 0 12px',text:n?'Schicke deinem Sohn einen Link mit deinen '+n+' eigenen Vokabeln. Wenn er ihn öffnet, kann er sie übernehmen. Sein Lernstand bleibt dabei erhalten.':'Du hast noch keine eigenen Vokabeln. Füge zuerst welche unter „Text“ oder „Einzeln“ hinzu.'}),
+    n?h('div',{class:'sharebox'},linkTools('share',function(){return {k:'share',v:S.custom.map(function(v){var o={fr:v.fr,de:v.de,ph:v.ph||'',ex:v.ex||'',hint:v.hint||''};if(v.g)o.g=v.g;return o;})};},'Link teilen')):null));
+}
+async function readHash(){
+  var mm=/^#(share|backup)=([A-Za-z0-9_-]+)$/.exec(location.hash||'');
+  if(!mm)return;
+  try{
+    var o=await unpack(mm[2]);
+    if(mm[1]==='share'&&o&&o.k==='share'&&Array.isArray(o.v)){
+      var ex={};all().forEach(function(v){ex[norm(v.fr)+'|'+norm(v.de)]=1;});
+      var items=[];
+      o.v.forEach(function(x){var c=cleanItem(x);if(!c)return;if(x.g&&GINFO[x.g])c.g=x.g;var k=norm(c.fr)+'|'+norm(c.de);if(ex[k])return;ex[k]=1;items.push(c);});
+      incoming={kind:'share',items:items};
+    }else if(mm[1]==='backup'&&o&&o.k==='backup'&&Array.isArray(o.custom)){
+      incoming={kind:'backup',data:o};
+    }else incoming={kind:'error'};
+  }catch(e){incoming={kind:'error'};}
+  try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}
+  renderTab(true);
+}
+function incomingPanel(){
+  var inc=incoming;
+  var p=h('section',{class:'panel',style:'border:2px solid var(--accent)'});
+  var done=function(){incoming=null;renderTab(true);};
+  if(inc.kind==='error'){
+    p.append(h('h2',{text:'Link nicht lesbar'}),h('p',{class:'muted',style:'margin:0 0 12px',text:'Der Link ist unvollständig oder zu alt. Bitte lass ihn dir noch einmal schicken.'}),btn('OK','soft',done));
+  }else if(inc.kind==='share'){
+    if(!inc.items.length){
+      p.append(h('h2',{text:'Link geöffnet'}),h('p',{class:'muted',style:'margin:0 0 12px',text:'Alle Vokabeln aus dem Link sind schon vorhanden.'}),btn('OK','soft',done));
+    }else{
+      p.append(h('h2',{text:inc.items.length+' neue Vokabeln'}),h('p',{class:'muted',style:'margin:0 0 12px',text:'Dieser Link enthält neue Vokabeln. Dein Lernstand bleibt erhalten.'}),
+        h('div',{class:'row'},
+          btn('Übernehmen','',function(){
+            inc.items.forEach(function(c){var v={id:newId(),fr:c.fr,de:c.de,ph:c.ph,ex:c.ex,hint:c.hint,page:0,custom:true};if(c.g)v.g=c.g;S.custom.push(v);});
+            save();toast(inc.items.length+' Vokabeln hinzugefügt');done();
+          }),btn('Ignorieren','ghost',done)));
+    }
+  }else{
+    p.append(h('h2',{text:'Lernstand im Link'}),h('p',{class:'muted',style:'margin:0 0 12px',text:'Dieser Link enthält einen gesicherten Lernstand. Der aktuelle Lernstand auf diesem Gerät wird dabei ersetzt.'}),
+      h('div',{class:'row'},
+        btn('Ersetzen','',function(){
+          var o=inc.data;
+          S={custom:o.custom.filter(function(v){return v&&v.id&&v.fr&&v.de;}),prog:o.prog&&typeof o.prog==='object'?o.prog:{},set:Object.assign(defaults().set,o.set||{})};
+          save();toast('Lernstand wiederhergestellt');tab='start';done();
+        }),btn('Ignorieren','ghost',done)));
+  }
+  return p;
+}
+
+load();
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
+renderTab(false);
+readHash();
+window.addEventListener('hashchange',readHash);
+getSample().then(function(s){if(s){hasSample=true;if(tab==='new')renderTab(true);}});
+})();
+</script>
+</body>
+</html>

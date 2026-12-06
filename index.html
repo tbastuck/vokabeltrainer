@@ -158,7 +158,23 @@ textarea{min-height:130px;resize:vertical;line-height:1.4}
 .fb .right.g-m{color:var(--m)}.fb .right.g-f{color:var(--f)}
 .fb .gb{margin-top:6px}
 
+
 .sharebox{display:flex;flex-direction:column;gap:10px}
+.chat{display:flex;flex-direction:column;gap:6px;flex:none}
+.bub{position:relative;max-width:90%;padding:10px 46px 10px 14px;border-radius:18px;background:var(--surface);border:1px solid var(--line);display:flex;flex-direction:column;gap:2px}
+.bub.A{align-self:flex-start;border-top-left-radius:6px}
+.bub.B{align-self:flex-end;background:var(--accent-soft);border-color:transparent;border-top-right-radius:6px}
+.bub.mine{outline:2px solid var(--accent)}
+.bub .who{font-size:12px;font-weight:800;color:var(--accent)}
+.bub .bfr{font-family:var(--fd);font-size:18px;font-weight:600;line-height:1.3}
+.bub .bde{font-size:14px;color:var(--muted)}
+.bub .spkmini{position:absolute;right:6px;top:6px;width:36px;height:36px}
+.bub .spkmini svg{width:20px;height:20px}
+.card.cue{flex:none;min-height:0;padding:16px 18px}
+.cuetext{font-size:19px;font-weight:600;line-height:1.35}
+.micbtn.small{width:56px;height:56px}
+.micbtn.small svg{width:28px;height:28px}
+.diff.sm .dc{font-size:14px}
 .btn:disabled{opacity:.4}
 .hero .row{flex-wrap:wrap}
 .hero .row .btn{flex:1 1 42%}
@@ -210,6 +226,7 @@ details summary{min-height:44px;display:flex;align-items:center;font-weight:800;
   <nav id="tabs" aria-label="Bereiche">
     <button data-tab="start">Start</button>
     <button data-tab="list">Liste</button>
+    <button data-tab="dlg">Dialoge</button>
     <button data-tab="new">Neu</button>
   </nav>
 </div>
@@ -217,22 +234,25 @@ details summary{min-height:44px;display:flex;align-items:center;font-weight:800;
 <div id="toast" class="toast" hidden role="status"></div>
 
 <script type="application/json" id="vocab">[{"id": "b4ddca488", "fr": "C'est parti!", "de": "Los geht's!", "ph": "[sɛparti]", "ex": "C'est parti!", "hint": "fam.", "page": 176}, {"id": "bd5a02c28", "fr": "Salut!", "de": "Hallo! auch: Tschüss!", "ph": "[saly]", "ex": "", "hint": "fam.", "page": 176}, {"id": "be19875a7", "fr": "Tu t'appelles comment?", "de": "Wie heißt du?", "ph": "[tytapɛlkɔmɑ̃]", "ex": "", "hint": "", "page": 176}, {"id": "bb266c3b3", "fr": "je m'appelle + Name", "de": "ich heiße + Name", "ph": "[ʒəmapɛl]", "ex": "Salut! Je m'appelle Léo.", "hint": "", "page": 176}, {"id": "bb27b7459", "fr": "Et toi ?", "de": "Und du?", "ph": "[etwa]", "ex": "Et toi ? Tu t'appelles comment ?", "hint": "", "page": 176}, {"id": "bb2f6401e", "fr": "et", "de": "und", "ph": "[e]", "ex": "Salut Marine et Léo !", "hint": "", "page": 176}, {"id": "bcc3ff1ff", "fr": "toi", "de": "du", "ph": "[twa]", "ex": "Je m'appelle Léo, et toi ?", "hint": "", "page": 176}, {"id": "bb4a5d3f0", "fr": "À plus !", "de": "Bis später!", "ph": "[aplys]", "ex": "– Salut ! – À plus !", "hint": "fam.", "page": 176}, {"id": "b5faeaebb", "fr": "Ça va ?", "de": "Wie geht's? / Geht's (dir) gut?", "ph": "[sava]", "ex": "Salut, ça va ?", "hint": "", "page": 176}, {"id": "bc4f2920a", "fr": "bof", "de": "Na ja. / Es geht so.", "ph": "[bɔf]", "ex": "Bof.", "hint": "fam.", "page": 176}, {"id": "b5d214d3b", "fr": "Et toi ?", "de": "hier: Und dir?", "ph": "[etwa]", "ex": "Et toi ?", "hint": "", "page": 176}, {"id": "bfe27b3d2", "fr": "Ça va.", "de": "Es geht mir gut.", "ph": "[sava]", "ex": "Ça va.", "hint": "", "page": 176}, {"id": "bee8664e9", "fr": "super", "de": "super, toll", "ph": "[sypɛʀ]", "ex": "– Et toi, ça va ? – Super !", "hint": "adj. inv. fam.", "page": 176}, {"id": "b75cfccdb", "fr": "ah", "de": "ach, ach so", "ph": "[a]", "ex": "", "hint": "", "page": 176}, {"id": "bd535cc58", "fr": "Ça sonne !", "de": "Es klingelt!", "ph": "[sasɔn]", "ex": "Ah, ça sonne !", "hint": "", "page": 176}, {"id": "bf4a1d78f", "fr": "À demain !", "de": "Bis morgen!", "ph": "[adəmɛ̃]", "ex": "– Salut ! – À demain !", "hint": "", "page": 177}, {"id": "b1b10238c", "fr": "Bonjour !", "de": "Guten Tag!, Guten Morgen!", "ph": "[bɔ̃ʒuʀ]", "ex": "Bonjour ! Ça va ?", "hint": "", "page": 177}, {"id": "bf4dfe609", "fr": "la classe", "de": "die Klasse", "ph": "[laklɑs]", "ex": "", "hint": "engl. class", "page": 177}, {"id": "b4a5f52c1", "fr": "Madame / Mme", "de": "Frau (Anrede)", "ph": "[madam]", "ex": "Bonjour, Madame !", "hint": "Anrede ohne Namen", "page": 177}, {"id": "bae8f78b9", "fr": "Monsieur / M.", "de": "Herr (Anrede)", "ph": "[məsjø]", "ex": "Bonjour, Monsieur !", "hint": "Anrede ohne Namen", "page": 177}, {"id": "b8a4f8d48", "fr": "Au revoir !", "de": "Auf Wiedersehen!", "ph": "[ɔʀəvwaʀ]", "ex": "Au revoir, Madame !", "hint": "", "page": 177}, {"id": "b364ebc54", "fr": "Tu as quel âge ?", "de": "Wie alt bist du?", "ph": "[tyakɛlɑʒ]", "ex": "Tu as quel âge, Léo ?", "hint": "", "page": 177}, {"id": "b811ccd61", "fr": "j'ai … ans", "de": "ich bin … Jahre alt", "ph": "[ʒɛ…ɑ̃]", "ex": "J'ai douze ans.", "hint": "", "page": 177}, {"id": "b41be8da6", "fr": "zéro", "de": "null", "ph": "[zeʀo]", "ex": "", "hint": "Zahl 0", "page": 177}, {"id": "beff10cec", "fr": "un", "de": "eins", "ph": "[ɛ̃]", "ex": "", "hint": "Zahl 1", "page": 177}, {"id": "be79d52b9", "fr": "deux", "de": "zwei", "ph": "[dø]", "ex": "", "hint": "Zahl 2", "page": 177}, {"id": "b40115273", "fr": "trois", "de": "drei", "ph": "[tʀwa]", "ex": "", "hint": "Zahl 3", "page": 177}, {"id": "be0647592", "fr": "quatre", "de": "vier", "ph": "[katʀ]", "ex": "", "hint": "Zahl 4", "page": 177}, {"id": "b1e6b7424", "fr": "cinq", "de": "fünf", "ph": "[sɛ̃k]", "ex": "", "hint": "Zahl 5", "page": 177}, {"id": "bdc21f182", "fr": "six", "de": "sechs", "ph": "[sis]", "ex": "", "hint": "Zahl 6", "page": 177}, {"id": "b9d67e042", "fr": "sept", "de": "sieben", "ph": "[sɛt]", "ex": "", "hint": "Zahl 7", "page": 177}, {"id": "b35180b32", "fr": "huit", "de": "acht", "ph": "[ɥit]", "ex": "", "hint": "Zahl 8", "page": 177}, {"id": "b938cb784", "fr": "neuf", "de": "neun", "ph": "[nœf]", "ex": "", "hint": "Zahl 9", "page": 177}, {"id": "b1a35bf3a", "fr": "dix", "de": "zehn", "ph": "[dis]", "ex": "", "hint": "Zahl 10", "page": 177}, {"id": "b9b8852ed", "fr": "onze", "de": "elf", "ph": "[ɔ̃z]", "ex": "", "hint": "Zahl 11", "page": 177}, {"id": "b512ea1b1", "fr": "douze", "de": "zwölf", "ph": "[duz]", "ex": "", "hint": "Zahl 12", "page": 177}, {"id": "b89b0eaf2", "fr": "treize", "de": "dreizehn", "ph": "[tʀɛz]", "ex": "", "hint": "Zahl 13", "page": 177}, {"id": "b5d61f808", "fr": "quatorze", "de": "vierzehn", "ph": "[katɔʀz]", "ex": "", "hint": "Zahl 14", "page": 177}, {"id": "b4dcd7860", "fr": "quinze", "de": "fünfzehn", "ph": "[kɛ̃z]", "ex": "", "hint": "Zahl 15", "page": 177}, {"id": "b172b6522", "fr": "seize", "de": "sechzehn", "ph": "[sɛz]", "ex": "", "hint": "Zahl 16", "page": 177}, {"id": "bbcff4710", "fr": "dix-sept", "de": "siebzehn", "ph": "[disɛt]", "ex": "", "hint": "Zahl 17", "page": 177}, {"id": "b611917e9", "fr": "dix-huit", "de": "achtzehn", "ph": "[dizɥit]", "ex": "", "hint": "Zahl 18", "page": 177}, {"id": "be1db4b3b", "fr": "dix-neuf", "de": "neunzehn", "ph": "[diznœf]", "ex": "", "hint": "Zahl 19", "page": 177}, {"id": "be27adcfa", "fr": "vingt", "de": "zwanzig", "ph": "[vɛ̃]", "ex": "", "hint": "Zahl 20", "page": 177}, {"id": "bd74dc200", "fr": "Tu habites où ?", "de": "Wo wohnst du?", "ph": "[tyabitu]", "ex": "Tu habites où ?", "hint": "", "page": 177}, {"id": "beda8f067", "fr": "j'habite", "de": "ich wohne", "ph": "[ʒabit]", "ex": "J'habite en Allemagne.", "hint": "", "page": 177}, {"id": "bc5a95711", "fr": "en", "de": "in (bei Ländern)", "ph": "[ɑ̃]", "ex": "J'habite en France !", "hint": "", "page": 177}, {"id": "bc1ccd508", "fr": "à", "de": "in (bei Städten)", "ph": "[a]", "ex": "J'habite à Paris.", "hint": "", "page": 177}, {"id": "b45c8abb2", "fr": "l'Allemagne", "de": "Deutschland", "ph": "[lalmaɲ]", "ex": "J'habite en Allemagne.", "hint": "f.", "page": 177}, {"id": "b7cb5b5bf", "fr": "la France", "de": "Frankreich", "ph": "[lafʀɑ̃s]", "ex": "J'habite en France !", "hint": "", "page": 177}, {"id": "bb0cd9e6d", "fr": "Paris", "de": "Paris (Hauptstadt Frankreichs)", "ph": "[pari]", "ex": "J'habite à Paris.", "hint": "Nur Satzanfänge und Eigennamen werden großgeschrieben", "page": 177}, {"id": "b2a4d68", "fr": "moi", "de": "ich (betonte Form des Personalpronomens)", "ph": "[mwa]", "ex": "Toi et moi. (engl. You and me.)", "hint": "", "page": 178}, {"id": "bc66f602", "fr": "j'aime", "de": "ich mag", "ph": "[ʒɛm]", "ex": "Moi, j'aime la pizza.", "hint": "", "page": 178}, {"id": "bee1550b3", "fr": "je n'aime pas", "de": "ich mag … nicht, ich mag keinen/keine", "ph": "[ʒənɛmpa]", "ex": "Je n'aime pas les rats.", "hint": "", "page": 178}, {"id": "bfb21d80c", "fr": "mais", "de": "aber", "ph": "[mɛ]", "ex": "Mais j'aime les chats.", "hint": "", "page": 178}, {"id": "b99c29385", "fr": "les jeux vidéo", "de": "die Videospiele", "ph": "[leʒøvideo]", "ex": "", "hint": "m. pl.", "page": 178}, {"id": "bd979d9c2", "fr": "le shopping", "de": "das Einkaufen, das Shoppen", "ph": "[ləʃɔpiŋ]", "ex": "", "hint": "engl. shopping", "page": 178}, {"id": "b76c09776", "fr": "le sport", "de": "der Sport", "ph": "[ləspɔʀ]", "ex": "", "hint": "", "page": 178}, {"id": "b292a03e9", "fr": "la musique", "de": "die Musik", "ph": "[lamyzik]", "ex": "", "hint": "", "page": 178}, {"id": "bc841ba14", "fr": "la nature", "de": "die Natur", "ph": "[lanatyʀ]", "ex": "", "hint": "engl. nature", "page": 178}, {"id": "bdf379d3d", "fr": "le chocolat", "de": "die Schokolade", "ph": "[ləʃɔkɔla]", "ex": "", "hint": "engl. chocolate", "page": 178}, {"id": "bd3ecdcbd", "fr": "les spaghettis", "de": "die Spaghetti", "ph": "[lespageti]", "ex": "", "hint": "m. pl.", "page": 178}, {"id": "b5951f1c9", "fr": "la pizza", "de": "die Pizza", "ph": "[lapidza]", "ex": "", "hint": "", "page": 178}, {"id": "b7f0843bf", "fr": "les tomates", "de": "die Tomaten", "ph": "[letɔmat]", "ex": "", "hint": "f. pl.", "page": 178}, {"id": "b23abd915", "fr": "la salade", "de": "der Salat", "ph": "[lasalad]", "ex": "", "hint": "engl. salad", "page": 178}, {"id": "b817e6722", "fr": "le jaune", "de": "Gelb", "ph": "[ləʒon]", "ex": "", "hint": "", "page": 178}, {"id": "b7a3bebaa", "fr": "le rouge", "de": "Rot", "ph": "[ləʀuʒ]", "ex": "", "hint": "", "page": 178}, {"id": "bc909cc59", "fr": "le bleu", "de": "Blau", "ph": "[ləblø]", "ex": "", "hint": "Les Bleus = die französische Fußballnationalmannschaft", "page": 178}, {"id": "b71e140e6", "fr": "le vert", "de": "Grün", "ph": "[ləvɛʀ]", "ex": "", "hint": "", "page": 178}, {"id": "baee8d29f", "fr": "le noir", "de": "Schwarz", "ph": "[lənwaʀ]", "ex": "", "hint": "", "page": 178}, {"id": "bc94f5b6c", "fr": "les chats", "de": "die Katzen", "ph": "[leʃa]", "ex": "", "hint": "m. pl.", "page": 178}, {"id": "bdf945432", "fr": "les chiens", "de": "die Hunde", "ph": "[leʃjɛ̃]", "ex": "", "hint": "m. pl.", "page": 178}, {"id": "b9d211f40", "fr": "les rats", "de": "die Ratten", "ph": "[leʀa]", "ex": "", "hint": "m. pl.; engl. rats", "page": 178}, {"id": "b82a6465c", "fr": "les poissons", "de": "die Fische", "ph": "[lepwasɔ̃]", "ex": "", "hint": "m. pl.", "page": 178}, {"id": "be1accd5e", "fr": "les tortues", "de": "die Schildkröten", "ph": "[letɔʀty]", "ex": "J'aime les tortues.", "hint": "f. pl.", "page": 178}, {"id": "bdfdfd559", "fr": "Tu aimes … ?", "de": "Magst du …?", "ph": "[tyɛm]", "ex": "Tu aimes les chiens ?", "hint": "", "page": 178}, {"id": "bc40c4490", "fr": "oui", "de": "ja", "ph": "[wi]", "ex": "– Tu aimes la musique ? – Oui.", "hint": "adv.", "page": 178}, {"id": "b5550f8eb", "fr": "non", "de": "nein", "ph": "[nɔ̃]", "ex": "– Tu aimes le sport ? – Non.", "hint": "adv.", "page": 178}, {"id": "bbe820d98", "fr": "ou", "de": "oder", "ph": "[u]", "ex": "Tu aimes le rouge ou le vert ?", "hint": "", "page": 178}, {"id": "bfed65786", "fr": "Bienvenue !", "de": "Willkommen!", "ph": "[bjɛ̃vəny]", "ex": "Bienvenue à Paris !", "hint": "", "page": 179}, {"id": "b5156ba3b", "fr": "la ville", "de": "die Stadt", "ph": "[lavil]", "ex": "", "hint": "", "page": 179}, {"id": "b78318b4a", "fr": "le cinéma", "de": "das Kino", "ph": "[ləsinema]", "ex": "", "hint": "engl. cinema", "page": 179}, {"id": "beb250b0c", "fr": "le parc", "de": "der Park", "ph": "[ləpaʀk]", "ex": "", "hint": "", "page": 179}, {"id": "bf24b5eb2", "fr": "le théâtre", "de": "das Theater", "ph": "[ləteɑtʀ]", "ex": "", "hint": "", "page": 179}, {"id": "b5e327233", "fr": "le café", "de": "hier: das Café, auch: der Kaffee", "ph": "[ləkafe]", "ex": "", "hint": "", "page": 179}, {"id": "b5ecaecbf", "fr": "le restaurant", "de": "das Restaurant", "ph": "[ləʀɛstɔʀɑ̃]", "ex": "", "hint": "", "page": 179}, {"id": "ba448432b", "fr": "l'hôtel", "de": "das Hotel", "ph": "[lotɛl]", "ex": "", "hint": "m.", "page": 179}, {"id": "b86ca3abd", "fr": "le musée", "de": "das Museum", "ph": "[ləmyze]", "ex": "", "hint": "", "page": 179}, {"id": "b360c8a11", "fr": "le métro", "de": "die U-Bahn, die Metro", "ph": "[ləmetʀo]", "ex": "", "hint": "", "page": 179}, {"id": "bb8785ce4", "fr": "la tour", "de": "der Turm", "ph": "[latuʀ]", "ex": "C'est la Tour Eiffel.", "hint": "", "page": 179}, {"id": "b38119c2", "fr": "le supermarché", "de": "der Supermarkt", "ph": "[ləsypɛʀmaʀʃe]", "ex": "", "hint": "", "page": 179}, {"id": "bbda755c", "fr": "le collège", "de": "die Schule", "ph": "[ləkɔlɛʒ]", "ex": "", "hint": "Schule in Frankreich für alle Schüler von der sechsten bis neunten Klasse", "page": 179}, {"id": "bda981cf8", "fr": "le stade", "de": "das Stadion", "ph": "[ləstad]", "ex": "", "hint": "engl. stadium", "page": 179}, {"id": "b6197229f", "fr": "pardon", "de": "Verzeihung, Entschuldigung", "ph": "[paʀdɔ̃]", "ex": "Pardon, Madame.", "hint": "", "page": 179}, {"id": "b3af7900b", "fr": "Où est … ?", "de": "Wo ist …?", "ph": "[uɛ]", "ex": "Où est le stade ?", "hint": "", "page": 179}, {"id": "b79e2db05", "fr": "Où … ?", "de": "Wo …?, Wohin …?", "ph": "[u]", "ex": "Où est le collège ?", "hint": "Fragewort; où (wo) mit Akzent, ou (oder) ohne", "page": 179}, {"id": "bb9e201e6", "fr": "c'est", "de": "das ist", "ph": "[sɛ]", "ex": "C'est le stade.", "hint": "", "page": 180}, {"id": "b146d6892", "fr": "là", "de": "da, hier", "ph": "[la]", "ex": "Le métro, c'est là. (Die Metro ist da.)", "hint": "adv.", "page": 180}, {"id": "b849db16f", "fr": "merci", "de": "danke", "ph": "[mɛʀsi]", "ex": "Merci, Monsieur.", "hint": "", "page": 180}, {"id": "b9a0a1c21", "fr": "Tu t'appelles comment ?", "de": "Wie heißt du?", "ph": "[tytapɛlkɔmɑ̃]", "ex": "", "hint": "", "page": 180}, {"id": "b47af7b32", "fr": "ce sont", "de": "das sind", "ph": "[səsɔ̃]", "ex": "Ce sont Noé et Max.", "hint": "", "page": 180}, {"id": "b7153e3d1", "fr": "C'est qui ?", "de": "Wer ist das?", "ph": "[sɛki]", "ex": "– C'est qui ?", "hint": "", "page": 180}, {"id": "bdf69e50e", "fr": "moi, c'est + Name", "de": "ich heiße + Name", "ph": "[mwasɛ]", "ex": "= je m'appelle", "hint": "wörtlich: Name + „das bin ich“", "page": 180}, {"id": "b307d9e7a", "fr": "Comment … ?", "de": "Wie …?", "ph": "[kɔmɑ̃]", "ex": "Tu t'appelles comment ?", "hint": "Fragewort", "page": 180}, {"id": "bed4b138f", "fr": "voilà", "de": "hier ist, hier sind", "ph": "[vwala]", "ex": "Voilà Idriss. (Hier ist Idriss.)", "hint": "", "page": 180}, {"id": "b3d6615d3", "fr": "la fille", "de": "das Mädchen", "ph": "[lafij]", "ex": "La fille, c'est Jeanne.", "hint": "", "page": 180}, {"id": "b5816362a", "fr": "le garçon", "de": "der Junge", "ph": "[ləgaʀsɔ̃]", "ex": "Le garçon, c'est Gabin.", "hint": "", "page": 180}, {"id": "b32622b5a", "fr": "l'ami / l'amie", "de": "der/die Freund/in", "ph": "[lami]", "ex": "Jeanne, c'est l'amie de Gabin.", "hint": "m./f.", "page": 180}, {"id": "bb06e0ada", "fr": "de", "de": "von", "ph": "[də]", "ex": "Gabin, c'est l'ami de Jeanne.", "hint": "", "page": 180}, {"id": "b58895a4d", "fr": "mon ami / mon amie", "de": "mein/e Freund/in", "ph": "[mɔ̃nami]", "ex": "Noé, c'est mon ami.", "hint": "", "page": 180}, {"id": "bd5a0c51e", "fr": "il / elle s'appelle", "de": "er/sie heißt", "ph": "[il/ɛlsapɛl]", "ex": "Elle s'appelle Léa.", "hint": "", "page": 180}, {"id": "bae69bdf8", "fr": "le / la / l'", "de": "bestimmter Artikel im Singular", "ph": "[lə/la/l]", "ex": "J'aime le sport et la musique. (Ich mag Sport und Musik.)", "hint": "", "page": 180}, {"id": "be62a3b2a", "fr": "les", "de": "bestimmter Artikel im Plural", "ph": "[le]", "ex": "J'aime les chats. (Ich mag Katzen.)", "hint": "", "page": 180}, {"id": "b7077e26f", "fr": "avec", "de": "mit", "ph": "[avɛk]", "ex": "La fille avec le chien, c'est Léa !", "hint": "", "page": 180}, {"id": "ba58ce315", "fr": "d'accord", "de": "einverstanden, okay", "ph": "[dakɔʀ]", "ex": "– D'accord ? – Oui, d'accord !", "hint": "", "page": 180}, {"id": "ba7bfac45", "fr": "Je ne sais pas.", "de": "Ich weiß es nicht.", "ph": "[ʒənəsɛpa]", "ex": "– C'est qui ? – Je ne sais pas.", "hint": "", "page": 180}, {"id": "bca956abb", "fr": "ici", "de": "hier", "ph": "[isi]", "ex": "Le métro, c'est ici ?", "hint": "adv.", "page": 180}, {"id": "ba56b7c92", "fr": "depuis", "de": "seit, seitdem", "ph": "[dəpɥi]", "ex": "J'habite ici depuis samedi.", "hint": "adv.", "page": 180}, {"id": "b40c26abb", "fr": "samedi", "de": "Samstag, am Samstag", "ph": "[samdi]", "ex": "J'habite ici depuis samedi.", "hint": "", "page": 180}, {"id": "b103a881c", "fr": "cool", "de": "cool", "ph": "[kul]", "ex": "", "hint": "adj. inv. fam.", "page": 181}, {"id": "b8119f67e", "fr": "alors", "de": "also", "ph": "[alɔʀ]", "ex": "Alors, c'est parti !", "hint": "adv.", "page": 181}, {"id": "b55b9785f", "fr": "dans", "de": "in", "ph": "[dɑ̃]", "ex": "J'habite dans le quartier.", "hint": "", "page": 181}, {"id": "b2022a373", "fr": "le quartier", "de": "das Viertel", "ph": "[ləkaʀtje]", "ex": "C'est le quartier de Léo.", "hint": "", "page": 181}, {"id": "b3d957b1d", "fr": "coucou", "de": "hi", "ph": "[kuku]", "ex": "Coucou, ça va ?", "hint": "fam.", "page": 181}, {"id": "bd4866f34", "fr": "c'est nous", "de": "das sind wir / wir sind's", "ph": "[sɛnu]", "ex": "Salut, c'est nous !", "hint": "", "page": 181}, {"id": "bb2562048", "fr": "c'est moi", "de": "das bin ich / ich bin's", "ph": "[sɛmwa]", "ex": "Coucou, c'est moi !", "hint": "", "page": 181}, {"id": "bdd544173", "fr": "être", "de": "sein", "ph": "[ɛtʀ]", "ex": "Je suis à Paris.", "hint": "Verbes, S. 160", "page": 181}, {"id": "b8ef99b70", "fr": "de", "de": "hier: aus", "ph": "[də]", "ex": "Je suis de Berlin.", "hint": "", "page": 181}, {"id": "b28634694", "fr": "la rue", "de": "die Straße", "ph": "[laʀy]", "ex": "C'est la rue de Belleville.", "hint": "J'habite rue de Belleville. (ohne Artikel/Präposition)", "page": 181}, {"id": "b3643b34b", "fr": "la Tunisie", "de": "Tunesien", "ph": "[latynizi]", "ex": "J'aime la Tunisie.", "hint": "", "page": 181}, {"id": "b5797d53f", "fr": "sympa / sympathique", "de": "nett, sympathisch", "ph": "[sɛ̃pa / sɛ̃patik]", "ex": "Il est sympa.", "hint": "sympa: fam.; m./f. adj.", "page": 181}, {"id": "bb5700250", "fr": "dans la même classe", "de": "in derselben Klasse", "ph": "[dɑ̃lamɛmklɑs]", "ex": "Elles sont dans la même classe.", "hint": "", "page": 181}, {"id": "b7adc75e0", "fr": "aussi", "de": "auch", "ph": "[osi]", "ex": "Elle est aussi ici.", "hint": "adv.", "page": 181}, {"id": "b3478f625", "fr": "ensemble", "de": "zusammen", "ph": "[ɑ̃sɑ̃bl]", "ex": "Ils sont ensemble.", "hint": "adv.", "page": 181}, {"id": "b48f21060", "fr": "le club", "de": "die AG, der Verein, der Klub", "ph": "[ləklœb]", "ex": "Gabin est dans le club de drones.", "hint": "", "page": 181}, {"id": "ba12e2da9", "fr": "le drone", "de": "die Drohne", "ph": "[lədʀɔn]", "ex": "", "hint": "", "page": 181}, {"id": "b24147088", "fr": "le club de drones", "de": "die Drohnen-AG", "ph": "[ləklœbdədʀɔn]", "ex": "", "hint": "", "page": 181}, {"id": "b6a054f65", "fr": "la sixième", "de": "die sechste Klasse", "ph": "[lasizjɛm]", "ex": "Je suis en sixième.", "hint": "In Frankreich zählt man ab der sechsten Klasse rückwärts", "page": 181}, {"id": "b215e6a2a", "fr": "la cinquième", "de": "die siebte Klasse", "ph": "[lasɛ̃kjɛm]", "ex": "", "hint": "wörtlich: „die Fünfte“", "page": 181}, {"id": "bb7080385", "fr": "le basket", "de": "Basketball, das Basketballspielen", "ph": "[ləbasket]", "ex": "J'aime le basket. (Ich mag Basketball.)", "hint": "", "page": 181}, {"id": "b4884d460", "fr": "la série", "de": "die Serie", "ph": "[laseʀi]", "ex": "Je n'aime pas les séries. (Ich mag Serien nicht.)", "hint": "", "page": 181}, {"id": "b43cd798c", "fr": "la danse", "de": "der Tanz, das Tanzen", "ph": "[ladɑ̃s]", "ex": "", "hint": "engl. dance", "page": 181}, {"id": "b14ccea4f", "fr": "souvent", "de": "oft", "ph": "[suvɑ̃]", "ex": "Lili-Rose est souvent en retard.", "hint": "adv.", "page": 181}, {"id": "bc6929edb", "fr": "en retard", "de": "zu spät, mit Verspätung", "ph": "[ɑ̃ʀətaʀ]", "ex": "Vous êtes en retard !", "hint": "", "page": 181}, {"id": "b613d1d0a", "fr": "c'est un peu compliqué", "de": "es/das ist etwas kompliziert", "ph": "[sɛtœ̃pøkɔ̃plike]", "ex": "Avec toi, c'est un peu compliqué !", "hint": "", "page": 182}, {"id": "b1e038884", "fr": "Tu es d'où ?", "de": "Woher kommst du?", "ph": "[tyedu]", "ex": "– Tu es d'où ? – Je suis de Paris.", "hint": "Je suis d'Erfurt. / Tu es où ? = Wo bist du?", "page": 182}, {"id": "b81bb8b3d", "fr": "Qu'est-ce qu'il y a … ?", "de": "Was gibt es …?", "ph": "[kɛskilja]", "ex": "Qu'est-ce qu'il y a ici ?", "hint": "", "page": 182}, {"id": "b46bf91e7", "fr": "il y a", "de": "es gibt", "ph": "[ilja]", "ex": "Il y a six boulangeries ici.", "hint": "", "page": 182}, {"id": "b39bfc508", "fr": "la question", "de": "die Frage", "ph": "[lakɛstjɔ̃]", "ex": "", "hint": "engl. question", "page": 182}, {"id": "bf3d0fd9", "fr": "la réponse", "de": "die Antwort", "ph": "[laʀepɔ̃s]", "ex": "La réponse, c'est oui !", "hint": "", "page": 182}, {"id": "b53bbad7b", "fr": "la cathédrale", "de": "die Kathedrale, der Dom", "ph": "[lakatedʀal]", "ex": "", "hint": "engl. cathedral", "page": 182}, {"id": "b987a9ebc", "fr": "un / une", "de": "unbestimmter Artikel im Singular", "ph": "[œ̃ / yn]", "ex": "Gabin est un garçon.", "hint": "", "page": 182}, {"id": "bc5e698cb", "fr": "des", "de": "unbestimmter Artikel im Plural", "ph": "[de]", "ex": "Ce sont des garçons. (Das sind Jungen.)", "hint": "wird nicht übersetzt", "page": 182}, {"id": "b5105cd73", "fr": "comme", "de": "wie, hier: wie z. B.", "ph": "[kɔm]", "ex": "Il y a des cinémas, comme le « Rex ».", "hint": "", "page": 182}, {"id": "b33d09e7", "fr": "la gare", "de": "der Bahnhof", "ph": "[lagaʀ]", "ex": "Voilà la gare.", "hint": "", "page": 182}, {"id": "bb528683", "fr": "par exemple / p. ex.", "de": "zum Beispiel / z. B.", "ph": "[paʀɛgzɑ̃pl]", "ex": "", "hint": "engl. for example", "page": 182}, {"id": "bdf594433", "fr": "pour", "de": "für", "ph": "[puʀ]", "ex": "Le chocolat, c'est pour moi ?", "hint": "", "page": 182}, {"id": "bf1571848", "fr": "le / la fan", "de": "der Fan", "ph": "[lə/lafan]", "ex": "Le stade, c'est pour les fans de sport.", "hint": "", "page": 182}, {"id": "b85897cf5", "fr": "la science", "de": "die Wissenschaft", "ph": "[lasjɑ̃s]", "ex": "", "hint": "engl. science", "page": 182}, {"id": "bd7261daf", "fr": "le / la fan de sciences", "de": "der Wissenschaftsfan", "ph": "[lə/lafandəsjɑ̃s]", "ex": "Léa est une fan de sciences.", "hint": "zusammengesetzte Nomen oft mit de: la fan de nature, le magasin de drones", "page": 182}, {"id": "b16ffffef", "fr": "le magasin", "de": "das Geschäft, der Laden", "ph": "[ləmagazɛ̃]", "ex": "Dans un centre commercial, il y a des magasins.", "hint": "", "page": 182}, {"id": "bca10f4d9", "fr": "le centre commercial", "de": "das Einkaufszentrum", "ph": "[ləsɑ̃tʀəkɔmɛʀsjal]", "ex": "", "hint": "", "page": 182}, {"id": "b9100fd4", "fr": "la boulangerie", "de": "die Bäckerei", "ph": "[labulɑ̃ʒʀi]", "ex": "", "hint": "", "page": 182}, {"id": "b2e3baf44", "fr": "en plus", "de": "außerdem", "ph": "[ɑ̃plys]", "ex": "Il est sympa. En plus, il est cool !", "hint": "", "page": 182}, {"id": "b67482f53", "fr": "entre", "de": "zwischen", "ph": "[ɑ̃tʀ]", "ex": "C'est entre la tour et le parc.", "hint": "", "page": 183}, {"id": "b163f1cc3", "fr": "en cours", "de": "im Unterricht", "ph": "[ɑ̃kuʀ]", "ex": "Je suis en cours de français.", "hint": "", "page": 183}, {"id": "b58bc6d34", "fr": "le français", "de": "Französisch, die französische Sprache", "ph": "[ləfʀɑ̃sɛ]", "ex": "Le français, c'est cool !", "hint": "", "page": 183}, {"id": "bba1c2584", "fr": "Qu'est-ce que c'est ?", "de": "Was ist das?", "ph": "[kɛskəsɛ]", "ex": "La Coulée verte, qu'est-ce que c'est ?", "hint": "", "page": 183}, {"id": "b7dfbfe2b", "fr": "un alphabet", "de": "ein Alphabet", "ph": "[ɛ̃nalfabɛ]", "ex": "A, B, C… c'est l'alphabet.", "hint": "", "page": 183}, {"id": "b61cbced1", "fr": "C'est terminé !", "de": "hier: Das war's!", "ph": "[sɛtɛʀmine]", "ex": "", "hint": "wörtlich: „Es ist beendet!“; ≠ C'est parti !", "page": 183}, {"id": "b44115d6f", "fr": "Comment on dit … ?", "de": "Wie sagt man …?", "ph": "[kɔmɑ̃ɔ̃di]", "ex": "Comment on dit « die Katze » en français ?", "hint": "", "page": 183}, {"id": "b344c38af", "fr": "On dit …", "de": "Man sagt …", "ph": "[ɔ̃di]", "ex": "On dit « le chat ».", "hint": "", "page": 183}, {"id": "bec4b8cb", "fr": "Comment on écrit … ?", "de": "Wie schreibt man …?", "ph": "[kɔmɑ̃ɔ̃nekʀi]", "ex": "Comment on écrit « merci » ?", "hint": "", "page": 183}, {"id": "bcd586ef1", "fr": "On écrit …", "de": "Man schreibt …", "ph": "[ɔ̃nekʀi]", "ex": "On écrit M-E-R-C-I.", "hint": "", "page": 183}, {"id": "b69cb59d4", "fr": "en français / en allemand", "de": "auf Französisch / Deutsch", "ph": "[ɑ̃fʀɑ̃sɛ / ɑ̃nalmɑ̃]", "ex": "En français, on dit « merci ».", "hint": "", "page": 183}, {"id": "b5ec8e3da", "fr": "l'allemand", "de": "Deutsch, die deutsche Sprache", "ph": "[lalmɑ̃]", "ex": "L'allemand, c'est un peu compliqué.", "hint": "m.", "page": 183}, {"id": "b123e5f5e", "fr": "le cahier", "de": "das Heft", "ph": "[ləkaje]", "ex": "Ce sont les cahiers de Jeanne.", "hint": "", "page": 183}, {"id": "bf34f7a8f", "fr": "le stylo", "de": "der Stift, der Kugelschreiber", "ph": "[ləstilo]", "ex": "C'est un stylo ? (Ist das ein Stift?)", "hint": "", "page": 183}, {"id": "b463e7218", "fr": "la feuille", "de": "das Blatt", "ph": "[lafœj]", "ex": "Dans un cahier, il y a des feuilles.", "hint": "", "page": 183}]</script>
+<script type="application/json" id="dialogs">[{"id": "u1d2", "title": "Bienvenue dans le quartier !", "sub": "Unité 1 · Dialogue 2", "intro": {"A": "In deiner Klasse ist ein neuer Schüler / eine neue Schülerin, der/die gerade in dein Viertel gezogen ist. Auf dem Rückweg von der Schule zur Metrostation erzählst du ihm/ihr, was es dort alles gibt. Du beginnst.", "B": "Du bist neu in dem Viertel. Auf dem Rückweg von der Schule zur Metrostation erklärt dir ein Mitschüler / eine Mitschülerin, was es dort alles gibt. Du stellst Fragen. A beginnt."}, "lines": [{"w": "A", "fr": "Tu habites où ?", "de": "Wo wohnst du?", "cue": "Frage B, wo er/sie wohnt."}, {"w": "B", "fr": "J'habite rue de Belleville.", "de": "Ich wohne in der rue de Belleville.", "cue": "Sage, dass du in der rue de Belleville wohnst."}, {"w": "A", "fr": "C'est cool ! Tu aimes le quartier ?", "de": "Cool! Magst du das Viertel?", "cue": "Sage, dass es cool ist. Frage B, ob er/sie das Viertel mag."}, {"w": "B", "fr": "Je ne sais pas. Qu'est-ce qu'il y a dans le quartier ?", "de": "Ich weiß es nicht. Was gibt es im Viertel?", "cue": "Sage, dass du es nicht weißt. Frage, was es im Viertel gibt."}, {"w": "A", "fr": "Il y a un parc pour les fans de nature, un musée et un cinéma.", "de": "Es gibt einen Park für Naturfans, ein Museum und ein Kino.", "cue": "Sage, dass es einen Park für Naturfans, ein Museum und ein Kino gibt."}, {"w": "B", "fr": "C'est super ! J'aime la nature. Où est le parc ?", "de": "Super! Ich mag die Natur. Wo ist der Park?", "cue": "Sage, dass es super ist und dass du die Natur magst. Frage, wo der Park ist."}, {"w": "A", "fr": "Le parc est entre le musée et la gare.", "de": "Der Park ist zwischen dem Museum und dem Bahnhof.", "cue": "Sage, dass der Park zwischen dem Museum und dem Bahnhof ist."}, {"w": "B", "fr": "C'est cool. Ah, voilà le métro. À demain !", "de": "Cool. Ah, da ist die Metro. Bis morgen!", "cue": "Sage, dass es cool ist. Sage (überrascht), dass da die Metro ist, und sage: „Bis morgen!“"}, {"w": "A", "fr": "À demain !", "de": "Bis morgen!", "cue": "Sage: „Bis morgen!“"}]}]</script>
 <script>
 (function(){
 'use strict';
 var BASE=JSON.parse(document.getElementById('vocab').textContent);
+var DLG=JSON.parse(document.getElementById('dialogs').textContent);
 var KEY='vokabeltrainer-v1';
 var DAY=86400000, IV={1:0,2:1,3:3,4:7,5:14};
 var S=defaults(), storageOk=true, tab='start', nsub='text', hasSample=false, incoming=null;
 var sess=null, pending=[];
 
-function defaults(){return {custom:[],prog:{},sp:{},set:{dir:'mix',area:'all',size:10,goal:100,rem:'weekly',bk:0,snooze:''},pts:{tot:0,day:'',today:0,streak:0,best:0,last:'',goalDay:'',perf:0,cb:0}};}
+function defaults(){return {custom:[],prog:{},sp:{},dg:{},set:{dir:'mix',area:'all',size:10,goal:100,rem:'weekly',bk:0,snooze:''},pts:{tot:0,day:'',today:0,streak:0,best:0,last:'',goalDay:'',perf:0,cb:0}};}
 function mkState(o){
   var d=defaults();o=o&&typeof o==='object'?o:{};
   return {
     custom:Array.isArray(o.custom)?o.custom.filter(function(v){return v&&v.id&&v.fr&&v.de;}):[],
     prog:o.prog&&typeof o.prog==='object'?o.prog:{},
     sp:o.sp&&typeof o.sp==='object'?o.sp:{},
+    dg:o.dg&&typeof o.dg==='object'?o.dg:{},
     set:Object.assign(d.set,o.set||{}),
     pts:Object.assign(d.pts,o.pts&&typeof o.pts==='object'?o.pts:{})
   };
@@ -330,6 +350,9 @@ function check(v,input){
 function diffView(input,v){
   var a=norm(input),vs=variants(v.fr).map(norm),t=vs[0],bd=1e9;
   vs.forEach(function(x){var d=dist(a,x);if(d<bd){bd=d;t=x;}});
+  return diffText(a,t);
+}
+function diffText(a,t){
   var M=levM(a,t),i=a.length,j=t.length,cols=[];
   while(i>0||j>0){
     if(i>0&&j>0&&a[i-1]===t[j-1]&&M[i][j]===M[i-1][j-1]){cols.push([a[i-1],t[j-1],0]);i--;j--;}
@@ -338,7 +361,7 @@ function diffView(input,v){
     else{cols.push(['',t[j-1],1]);j--;}
   }
   cols.reverse();
-  var w=h('div',{class:'diff',role:'img','aria-label':'Vergleich: '+a+' und '+t});
+  var w=h('div',{class:'diff'+(Math.max(a.length,t.length)>20?' sm':''),role:'img','aria-label':'Vergleich: '+a+' und '+t});
   cols.forEach(function(c){
     var u=c[0]===' '?'·':(c[0]||' '),r=c[1]===' '?'·':(c[1]||' ');
     w.append(h('div',{class:'dc'+(c[2]?' x':'')},h('i',{text:u}),h('b',{text:r})));
@@ -451,7 +474,8 @@ function badgeList(){
     ['7 Tage Serie','7 Tage in Folge geübt',(P.best||0)>=7],
     ['Perfekte Runde','Eine Runde ohne Fehler',(P.perf||0)>=1],
     ['Comeback','Eine Problemkarte gemeistert',(P.cb||0)>=1],
-    ['Sprecher','10 Wörter gut ausgesprochen',spk>=10]
+    ['Sprecher','10 Wörter gut ausgesprochen',spk>=10],
+    ['Dialog-Profi','Einen Dialog mit mindestens 80 Prozent gespielt',Object.keys(S.dg).some(function(k){return k.indexOf('r|')===0&&S.dg[k].b>=80;})]
   ];
 }
 function speakText(fr){return fr.replace(/\s*\+\s*Name/g,'').replace(/…/g,'').split(' / ')[0];}
@@ -462,7 +486,7 @@ var SR=window.SpeechRecognition||window.webkitSpeechRecognition,HAS_SR=!!SR;
 var NUMW=['zéro','un','deux','trois','quatre','cinq','six','sept','huit','neuf','dix','onze','douze','treize','quatorze','quinze','seize','dix-sept','dix-huit','dix-neuf','vingt'];
 function heardClean(s){
   var t=String(s).replace(/\b(\d{1,2})\b/g,function(m,d){return +d<NUMW.length?NUMW[+d]:m;});
-  return strip(norm(t)).replace(/-/g,' ').replace(/\s+/g,' ').trim();
+  return strip(norm(t)).replace(/-/g,' ').replace(/[.,!?;:«»]/g,' ').replace(/\s+/g,' ').trim();
 }
 function spTargets(v){
   var out=[];
@@ -521,11 +545,11 @@ function renderTab(keep){
   m.replaceChildren();
   document.querySelectorAll('#tabs button').forEach(function(b){b.setAttribute('aria-current',b.dataset.tab===tab?'page':'false');});
   if(incoming)m.append(incomingPanel());
-  if(tab==='start')viewStart(m);else if(tab==='list')viewList(m);else viewNew(m);
+  if(tab==='start')viewStart(m);else if(tab==='list')viewList(m);else if(tab==='dlg')viewDialogs(m);else viewNew(m);
   m.scrollTop=keep?top:0;
 }
 document.querySelectorAll('#tabs button').forEach(function(b){
-  b.addEventListener('click',function(){tab=b.dataset.tab;renderTab(false);});
+  b.addEventListener('click',function(){var t=b.dataset.tab;if(t==='dlg'&&tab==='dlg')dlgOpen=null;tab=t;renderTab(false);});
 });
 
 function viewStart(m){
@@ -673,6 +697,7 @@ function topBar(label,pct){
 }
 function drawSession(){
   var el=$('#session');el.replaceChildren();
+  if(sess.mode==='dlg'){drawDlg(el);return;}
   if(sess.i>=sess.q.length){drawEnd(el);return;}
   el.append(topBar('Karte '+(sess.i+1)+' von '+sess.q.length,sess.i/sess.q.length*100));
   var st=h('div',{class:'stage'});el.append(st);
@@ -869,6 +894,192 @@ function drawEnd(el){
   el.append(st);
 }
 
+/* ---------- Dialoge ---------- */
+var dlgOpen=null;
+function dlgById(id){for(var i=0;i<DLG.length;i++)if(DLG[i].id===id)return DLG[i];return null;}
+function dlgBest(D,role){var r=S.dg['r|'+D.id+'|'+role];return r?r.b:-1;}
+function normP(s){return norm(s).replace(/[.,!?;:«»]/g,' ').replace(/\s+/g,' ').trim();}
+function dcheck(fr,input){
+  var n=normP(input);if(!n)return 'empty';
+  var t=normP(fr);
+  if(n===t)return 'ok';
+  if(strip(n)===strip(t))return 'accent';
+  if(dist(n,t)<=Math.max(1,Math.floor(t.length/14)))return 'typo';
+  return 'bad';
+}
+function speakLine(fr,w){
+  try{var u=new SpeechSynthesisUtterance(speakText(fr));u.lang='fr-FR';u.rate=.9;u.pitch=w==='B'?1.25:1;window.speechSynthesis.speak(u);}catch(e){}
+}
+function speakAll(D){
+  if(!HAS_TTS)return;
+  try{window.speechSynthesis.cancel();}catch(e){}
+  D.lines.forEach(function(l){speakLine(l.fr,l.w);});
+}
+function bubble(ln,mine,showDe){
+  var b=h('div',{class:'bub '+ln.w+(mine?' mine':'')},
+    h('b',{class:'who',text:ln.w}),
+    h('span',{class:'bfr',text:ln.fr}));
+  if(showDe)b.append(h('span',{class:'bde',text:ln.de}));
+  var sp=spk(ln.fr);if(sp){sp.classList.add('spkmini');b.append(sp);}
+  return b;
+}
+function viewDialogs(m){
+  var D=dlgOpen?dlgById(dlgOpen):null;
+  if(!D){
+    m.append(h('p',{class:'muted',style:'margin:0 4px',text:'Übe kleine Gespräche mit verteilten Rollen. Die App spielt die andere Person.'}));
+    DLG.forEach(function(d){
+      var bA=dlgBest(d,'A'),bB=dlgBest(d,'B');
+      m.append(h('section',{class:'panel'},h('h2',{text:d.title}),
+        h('p',{class:'muted',style:'margin:0 0 10px',text:d.sub+' · '+d.lines.length+' Zeilen'}),
+        h('div',{class:'legend',style:'margin-bottom:12px'},
+          h('span',null,'Rolle A: ',h('b',{text:bA<0?'neu':bA+' %'})),
+          h('span',null,'Rolle B: ',h('b',{text:bB<0?'neu':bB+' %'}))),
+        btn('Öffnen','',function(){dlgOpen=d.id;renderTab(false);})));
+    });
+    m.append(h('p',{class:'note',text:'Weitere Dialoge kommen dazu, sobald du mir die Seiten schickst.'}));
+    return;
+  }
+  var de=S.set.dlgde!==false;
+  m.append(btn('← Alle Dialoge','ghost small',function(){dlgOpen=null;renderTab(false);},{style:'align-self:flex-start'}));
+  var chat=h('div',{class:'chat'});
+  D.lines.forEach(function(l){chat.append(bubble(l,false,de));});
+  m.append(h('section',{class:'panel'},h('h2',{text:D.title}),
+    h('p',{class:'muted',style:'margin:0 0 12px',text:D.sub}),
+    h('div',{class:'row'},
+      HAS_TTS?btn('Alles vorlesen','soft',function(){speakAll(D);}):null,
+      btn(de?'Deutsch ausblenden':'Deutsch einblenden','soft',function(){S.set.dlgde=!de;save();renderTab(true);})),
+    chat),
+    h('section',{class:'panel'},h('h2',{text:'Rollen üben'}),
+      h('p',{class:'muted',style:'margin:0 0 12px',text:'Du bekommst nur einen deutschen Hinweis und schreibst oder sprichst deine Zeilen auf Französisch. Die andere Rolle spielt die App.'}),
+      h('details',null,h('summary',{text:'Aufgabe für Rolle A'}),h('p',{class:'note',text:D.intro.A})),
+      h('details',null,h('summary',{text:'Aufgabe für Rolle B'}),h('p',{class:'note',text:D.intro.B})),
+      h('div',{class:'row',style:'margin-top:12px'},
+        btn('Ich bin A','',function(){startDlg(D,'A');}),
+        btn('Ich bin B','',function(){startDlg(D,'B');}))));
+}
+function startDlg(D,role){
+  stopRec();
+  sess={mode:'dlg',dlg:D,role:role,i:0,right:0,wrong:[],fast:[],pts:0,pl:{},run:0,fresh:0,freshOk:0,gain:0,lvl:'',ended:false,rec:null,answered:null,nL:D.lines.filter(function(l){return l.w===role;}).length};
+  $('#session').hidden=false;document.body.classList.add('noscroll');drawSession();
+}
+function recordDlg(res){
+  sess.gain=0;touchDay();
+  var before=sess.pts,k=dkey(),ln=sess.dlg.lines[sess.i],key='p|'+sess.dlg.id+'|'+sess.i,fresh=S.dg[key]!==k;
+  if(fresh){sess.fresh++;if(res==='ok')sess.freshOk++;}
+  if(res==='bad'){sess.run=0;sess.wrong.push(ln);}
+  else{
+    if(res==='ok')sess.right++;else sess.fast.push(ln);
+    if(fresh){S.dg[key]=k;addPts(res==='ok'?10:5,res==='ok'?'Richtig':'Fast richtig');}
+    if(res==='ok'&&fresh){sess.run++;if(sess.run%5===0)addPts(10,'5 in Folge richtig');}else if(res!=='ok')sess.run=0;
+  }
+  sess.gain=sess.pts-before;save();
+}
+function drawDlg(el){
+  var D=sess.dlg,L=D.lines;
+  if(sess.i>=L.length){drawDlgEnd(el);return;}
+  el.append(topBar('Zeile '+(sess.i+1)+' von '+L.length,sess.i/L.length*100));
+  var st=h('div',{class:'stage'});el.append(st);
+  var de=S.set.dlgde!==false;
+  var chat=h('div',{class:'chat'});
+  for(var k=0;k<sess.i;k++)chat.append(bubble(L[k],L[k].w===sess.role,de));
+  var ln=L[sess.i],ans=sess.answered;
+  if(ln.w!==sess.role){
+    chat.append(bubble(ln,false,true));
+    st.append(chat);
+    if(HAS_TTS&&!ans){try{window.speechSynthesis.cancel();}catch(e){}speakLine(ln.fr,ln.w);}
+    st.append(btn('Weiter','',function(){sess.i++;sess.answered=null;drawSession();},{style:'min-height:56px',id:'nextbtn'}));
+  }else{
+    st.append(chat);
+    st.append(h('div',{class:'card cue'},h('p',{class:'eyebrow',text:'Du bist '+sess.role+'. Sage auf Französisch:'}),h('div',{class:'cuetext',text:ln.cue})));
+    var inp=h('input',{type:'text',id:'ans',class:'answer',autocomplete:'off',autocapitalize:'off',autocorrect:'off',spellcheck:'false',lang:'fr',enterkeyhint:'done',placeholder:'Auf Französisch …','aria-label':'Deine Zeile auf Französisch',readonly:!!ans});
+    if(ans)inp.value=ans.input;
+    st.append(inp);
+    var doCheck=function(){
+      var res=dcheck(ln.fr,inp.value);
+      if(res==='empty'){toast('Schreibe oder sprich zuerst etwas.');return;}
+      sess.answered={res:res,input:inp.value};
+      recordDlg(res==='ok'?'ok':res==='bad'?'bad':'near');
+      drawSession();
+    };
+    if(!ans){
+      var acc=h('div',{class:'accents'});
+      ACC.forEach(function(ch){acc.append(h('button',{type:'button',text:ch,'aria-label':'Zeichen '+ch,on:{pointerdown:function(ev){ev.preventDefault();},click:function(){ins(inp,ch);}}}));});
+      var mic=null;
+      if(HAS_SR){
+        mic=h('button',{type:'button',class:'micbtn small','aria-label':'Zeile sprechen'});
+        mic.innerHTML=MICSVG;
+        mic.addEventListener('click',function(){
+          if(sess.rec){stopRec();mic.classList.remove('on');return;}
+          mic.classList.add('on');
+          sess.rec=listen(function(err,alts){
+            mic.classList.remove('on');sess.rec=null;
+            if(err){if(err!=='aborted')toast(SRMSG[err]||'Die Spracherkennung hat nicht geklappt.');return;}
+            var best=alts[0],bs=-1;
+            alts.forEach(function(a){var s=1-dist(normP(a),normP(ln.fr))/(Math.max(normP(a).length,normP(ln.fr).length)||1);if(s>bs){bs=s;best=a;}});
+            inp.value=best;doCheck();
+          });
+          if(!sess.rec)mic.classList.remove('on');
+        });
+      }
+      st.append(acc,h('div',{class:'row'},btn('Prüfen','',doCheck,{style:'min-height:56px'}),mic));
+      inp.addEventListener('keydown',function(ev){if(ev.key==='Enter'){ev.preventDefault();doCheck();}});
+      setTimeout(function(){try{inp.focus();}catch(e){}},30);
+    }else{
+      var ok=ans.res==='ok',near=!ok&&ans.res!=='bad';
+      var fb=h('div',{class:'fb '+(ok?'ok':near?'near':'no')},
+        h('strong',{text:ok?'Richtig!':MSG[ans.res]||'Leider nicht richtig.'}),
+        h('span',{class:'right',style:'font-size:21px',text:ln.fr}),
+        h('span',{class:'you',text:ln.de}));
+      if(!ok)fb.append(diffText(normP(ans.input),normP(ln.fr)),h('span',{class:'you',text:'Oben: dein Satz. Unten: richtig.'}));
+      if(sess.gain>0)fb.append(h('span',{class:'you',text:'★ +'+sess.gain+' Punkte'}));
+      var sp=spk(ln.fr);if(sp)fb.append(h('div',{style:'margin-top:8px;display:flex;justify-content:center'},sp));
+      st.append(fb,btn('Weiter','',function(){sess.i++;sess.answered=null;drawSession();},{style:'min-height:56px',id:'nextbtn'}));
+    }
+  }
+  setTimeout(function(){try{st.scrollTop=st.scrollHeight;}catch(e){}},40);
+}
+function drawDlgEnd(el){
+  var D=sess.dlg,n=sess.nL,pct=n?Math.round(sess.right/n*100):0;
+  if(!sess.ended){
+    sess.ended=true;
+    if(sess.fresh>=3){
+      var f=sess.freshOk/sess.fresh;
+      if(f>=1){addPts(30,'Dialog ohne Fehler');S.pts.perf=(S.pts.perf||0)+1;}
+      else if(f>=.8)addPts(15,'Starker Dialog');
+    }
+    var key='r|'+D.id+'|'+sess.role,r=S.dg[key]||{b:-1,n:0};
+    r.b=Math.max(r.b,pct);r.n=(r.n||0)+1;r.d=dkey();S.dg[key]=r;
+    save();
+  }
+  el.append(topBar('Fertig',100));
+  var st=h('div',{class:'stage'});
+  var list=h('ul',{class:'wronglist'});
+  sess.wrong.forEach(function(l){list.append(h('li',null,h('b',{text:l.fr}),h('span',{class:'muted',text:l.de})));});
+  var fl=h('ul',{class:'wronglist'});
+  sess.fast.forEach(function(l){fl.append(h('li',null,h('b',{text:l.fr}),h('span',{class:'muted',text:l.de})));});
+  var panel=h('div',{class:'panel end'},
+    h('p',{class:'eyebrow',text:'Dialog geschafft · Rolle '+sess.role}),
+    h('div',{class:'big',text:sess.right+' von '+n}),
+    h('p',{class:'muted',text:sess.wrong.length?'Diese Zeilen noch einmal üben:':sess.fast.length?'Fast alles richtig.':'Alles richtig. Stark!'}),
+    sess.wrong.length?list:null,
+    sess.fast.length?h('p',{class:'muted',style:'margin:14px 0 0;text-align:left',text:'Fast richtig, die Schreibweise noch üben:'}):null,
+    sess.fast.length?fl:null);
+  var rows=h('ul',{class:'wronglist'});
+  Object.keys(sess.pl).forEach(function(k){rows.append(h('li',{class:'ptsrow'},h('span',{text:k}),h('b',{text:'+'+sess.pl[k]})));});
+  var goal=S.set.goal||100,tp=todayPts(),role=sess.role,other=role==='A'?'B':'A';
+  var pp=h('div',{class:'panel'},
+    h('h2',{text:sess.pts?'★ '+sess.pts+' Punkte in diesem Dialog':'Keine neuen Punkte'}),
+    sess.pts?rows:h('p',{class:'muted',style:'margin:0',text:'Diese Zeilen haben heute schon Punkte gebracht.'}),
+    sess.lvl?h('p',{class:'msg',style:'margin-top:10px',text:'Neue Stufe: '+sess.lvl+'!'}):null,
+    h('div',{class:'meter gold'},h('i',{style:'width:'+Math.min(100,tp/goal*100)+'%'})),
+    h('p',{class:'note',style:'margin:0',text:'Heute '+tp+' von '+goal+' Punkten. Gesamt '+S.pts.tot+'.'}));
+  st.append(panel,pp,
+    btn('Nochmal als '+role,'',function(){startDlg(D,role);}),
+    btn('Jetzt als '+other+' üben','soft',function(){startDlg(D,other);}),
+    btn('Zurück zu den Dialogen','ghost',function(){dlgOpen=D.id;tab='dlg';closeSession();renderTab(false);}));
+  el.append(st);
+}
+
 /* ---------- Neue Vokabeln ---------- */
 var samplePromise=null;
 function getSample(){
@@ -1039,7 +1250,7 @@ function subOne(m){
       fr.value=de.value=ph.value=ex.value='';fr.focus();toast('Hinzugefügt');
     })));
 }
-function bkJson(){return JSON.stringify({app:'vokabeltrainer',v:2,custom:S.custom,prog:S.prog,sp:S.sp,pts:S.pts,set:S.set});}
+function bkJson(){return JSON.stringify({app:'vokabeltrainer',v:2,custom:S.custom,prog:S.prog,sp:S.sp,dg:S.dg,pts:S.pts,set:S.set});}
 function markBackup(){S.set.bk=Date.now();save();}
 function bkHas(){return Object.keys(S.prog).length>0||S.pts.tot>0||S.custom.length>0;}
 function bkDue(){
@@ -1083,7 +1294,7 @@ function subBackup(m){
     h('div',{class:'sharebox'},btn('Sicherung als Datei speichern','',function(){saveBackupFile().then(function(){renderTab(true);});}),
       h('p',{class:'note',style:'margin:0;text-align:center',text:bkAgo()}),remSeg()),
     h('p',{class:'note',style:'margin:14px 0 8px',text:'Oder als Link oder Text:'}),
-    out,h('div',{class:'sharebox'},linkTools('backup',function(){return {k:'backup',custom:S.custom,prog:S.prog,sp:S.sp,pts:S.pts,set:S.set};},'Lernstand als Link teilen'),btn('Sicherung als Text kopieren','soft',function(){out.value=json();copyText(out.value,out);markBackup();})),
+    out,h('div',{class:'sharebox'},linkTools('backup',function(){return {k:'backup',custom:S.custom,prog:S.prog,sp:S.sp,dg:S.dg,pts:S.pts,set:S.set};},'Lernstand als Link teilen'),btn('Sicherung als Text kopieren','soft',function(){out.value=json();copyText(out.value,out);markBackup();})),
     !storageOk?h('div',{class:'msg warn',style:'margin-top:12px',text:'Speichern ist hier gerade nicht möglich. Sichere deshalb nach jeder Runde.'}):null),
     h('section',{class:'panel'},h('h2',{text:'Wiederherstellen'}),
       h('label',{class:'label',for:'rfile',text:'Sicherungsdatei auswählen'}),
@@ -1105,7 +1316,7 @@ function subBackup(m){
       btn('Lernstand zurücksetzen','bad',function(ev){
         var b=ev.currentTarget;
         if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Wirklich zurücksetzen?';return;}
-        S.prog={};S.sp={};S.pts=defaults().pts;save();toast('Zurückgesetzt');tab='start';renderTab(false);
+        S.prog={};S.sp={};S.dg={};S.pts=defaults().pts;save();toast('Zurückgesetzt');tab='start';renderTab(false);
       })));
 }
 

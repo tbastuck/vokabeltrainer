@@ -226,7 +226,7 @@ var DAY=86400000, IV={1:0,2:1,3:3,4:7,5:14};
 var S=defaults(), storageOk=true, tab='start', nsub='text', hasSample=false, incoming=null;
 var sess=null, pending=[];
 
-function defaults(){return {custom:[],prog:{},sp:{},set:{dir:'mix',area:'all',size:10,goal:100},pts:{tot:0,day:'',today:0,streak:0,best:0,last:'',goalDay:'',perf:0,cb:0}};}
+function defaults(){return {custom:[],prog:{},sp:{},set:{dir:'mix',area:'all',size:10,goal:100,rem:'weekly',bk:0,snooze:''},pts:{tot:0,day:'',today:0,streak:0,best:0,last:'',goalDay:'',perf:0,cb:0}};}
 function mkState(o){
   var d=defaults();o=o&&typeof o==='object'?o:{};
   return {
@@ -536,6 +536,12 @@ function viewStart(m){
   var nHard=pool.filter(isHard).length;
   var total=nNew+nDue, force=total===0;
   var round=S.set.size?Math.min(total,S.set.size):total;
+  if(bkDue())m.append(h('section',{class:'panel',style:'border:2px solid var(--accent)'},
+    h('h2',{text:'Zeit für eine Sicherung'}),
+    h('p',{class:'muted',style:'margin:0 0 12px',text:'Deine Punkte und Fortschritte sind '+(S.set.bk?'seit einer Weile':'noch')+' nicht gesichert. Das dauert nur einen Moment.'}),
+    h('div',{class:'row'},
+      btn('Jetzt sichern','',function(){saveBackupFile().then(function(ok){if(ok)renderTab(true);});}),
+      btn('Später','ghost',function(){S.set.snooze=dkey();save();renderTab(true);}))));
   m.append(h('section',{class:'panel hero'},
     h('p',{class:'eyebrow',text:force?'Alles erledigt':'Vokabeln in dieser Runde'}),
     h('div',{class:'big',text:String(force?0:round)}),
@@ -598,6 +604,7 @@ function viewStart(m){
     h('div',{class:'field'},h('label',{for:'area',text:'Bereich'}),sel),
     seg('Karten pro Runde',[[10,'10'],[20,'20'],[0,'Alle']],S.set.size,function(v){S.set.size=v;save();renderTab(true);}),
     seg('Tagesziel in Punkten',[[50,'50'],[100,'100'],[200,'200']],S.set.goal,function(v){S.set.goal=v;save();renderTab(true);}),
+    remSeg(),h('p',{class:'note',style:'margin:0',text:'Sicherung: '+bkAgo()+'. Die Datei legst du unter „Neu“ → „Sicherung“ ab.'}),
     h('p',{class:'note',text:'Beim Tippen und bei Hören & Schreiben schreibst du immer Französisch.'})));
 
   var bl=badgeList(),bg=h('div',{class:'badges'});
@@ -1032,23 +1039,66 @@ function subOne(m){
       fr.value=de.value=ph.value=ex.value='';fr.focus();toast('Hinzugefügt');
     })));
 }
+function bkJson(){return JSON.stringify({app:'vokabeltrainer',v:2,custom:S.custom,prog:S.prog,sp:S.sp,pts:S.pts,set:S.set});}
+function markBackup(){S.set.bk=Date.now();save();}
+function bkHas(){return Object.keys(S.prog).length>0||S.pts.tot>0||S.custom.length>0;}
+function bkDue(){
+  var r=S.set.rem||'weekly';
+  if(r==='off'||!bkHas())return false;
+  if(Date.now()-(S.set.bk||0)<(r==='daily'?DAY:7*DAY))return false;
+  return S.set.snooze!==dkey();
+}
+function bkAgo(){
+  if(!S.set.bk)return 'noch nie gesichert';
+  var d=Math.floor((Date.now()-S.set.bk)/DAY);
+  return 'zuletzt gesichert: '+(d<=0?'heute':d===1?'gestern':'vor '+d+' Tagen');
+}
+async function saveBackupFile(){
+  var name='vokabeltrainer-sicherung-'+dkey()+'.json';
+  var blob=new Blob([bkJson()],{type:'application/json'});
+  try{
+    var f=new File([blob],name,{type:'application/json'});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){
+      await navigator.share({files:[f],title:'Vokabeltrainer Sicherung'});
+      markBackup();return true;
+    }
+  }catch(e){if(e&&e.name==='AbortError')return false;}
+  try{
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;
+    document.body.append(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href);},3000);
+    markBackup();toast('Sicherung gespeichert');return true;
+  }catch(e){toast('Das Speichern hat nicht geklappt.');return false;}
+}
+function remSeg(){
+  return seg('Erinnerung an die Sicherung',[['off','Aus'],['daily','Täglich'],['weekly','Wöchentlich']],S.set.rem||'weekly',function(v){S.set.rem=v;save();renderTab(true);});
+}
 function subBackup(m){
-  var json=function(){return JSON.stringify({app:'vokabeltrainer',v:2,custom:S.custom,prog:S.prog,sp:S.sp,pts:S.pts,set:S.set});};
+  var json=bkJson;
   var out=h('textarea',{readonly:true,hidden:true,'aria-label':'Sicherung'});
   var inn=h('textarea',{id:'restore','aria-label':'Sicherung einfügen',placeholder:'Sicherung hier einfügen'});
   var info=h('p',{class:'note'});
   m.append(h('section',{class:'panel'},h('h2',{text:'Sichern'}),
-    h('p',{class:'muted',style:'margin:0 0 12px',text:'Eigene Vokabeln, Lernstand und Punkte liegen nur auf diesem Gerät. Kopiere die Sicherung und hebe sie auf, zum Beispiel in einer Notiz.'}),
-    out,h('div',{class:'sharebox'},linkTools('backup',function(){return {k:'backup',custom:S.custom,prog:S.prog,sp:S.sp,pts:S.pts,set:S.set};},'Lernstand als Link teilen'),btn('Sicherung als Text kopieren','soft',function(){out.value=json();copyText(out.value,out);})),
+    h('p',{class:'muted',style:'margin:0 0 12px',text:'Dein Lernstand wird automatisch auf diesem Gerät gespeichert. Für den Fall, dass das Handy gewechselt wird oder Safari aufräumt, kannst du ihn zusätzlich als Datei sichern, zum Beispiel in iCloud Drive oder per Mail an dich selbst.'}),
+    h('div',{class:'sharebox'},btn('Sicherung als Datei speichern','',function(){saveBackupFile().then(function(){renderTab(true);});}),
+      h('p',{class:'note',style:'margin:0;text-align:center',text:bkAgo()}),remSeg()),
+    h('p',{class:'note',style:'margin:14px 0 8px',text:'Oder als Link oder Text:'}),
+    out,h('div',{class:'sharebox'},linkTools('backup',function(){return {k:'backup',custom:S.custom,prog:S.prog,sp:S.sp,pts:S.pts,set:S.set};},'Lernstand als Link teilen'),btn('Sicherung als Text kopieren','soft',function(){out.value=json();copyText(out.value,out);markBackup();})),
     !storageOk?h('div',{class:'msg warn',style:'margin-top:12px',text:'Speichern ist hier gerade nicht möglich. Sichere deshalb nach jeder Runde.'}):null),
-    h('section',{class:'panel'},h('h2',{text:'Wiederherstellen'}),inn,
+    h('section',{class:'panel'},h('h2',{text:'Wiederherstellen'}),
+      h('label',{class:'label',for:'rfile',text:'Sicherungsdatei auswählen'}),
+      h('input',{type:'file',id:'rfile',accept:'.json,application/json,text/plain',style:'margin:6px 0 12px;width:100%',on:{change:function(ev){
+        var f=ev.target.files&&ev.target.files[0];if(!f)return;
+        f.text().then(function(t){inn.value=t;info.textContent='Datei gelesen. Tippe unten auf Wiederherstellen.';}).catch(function(){info.textContent='Die Datei konnte nicht gelesen werden.';});
+      }}}),
+      inn,
       h('div',{class:'row',style:'margin-top:12px'},btn('Wiederherstellen','ghost',function(ev){
         var b=ev.currentTarget;
         var o;try{o=JSON.parse(inn.value);}catch(e){o=null;}
         if(!o||o.app!=='vokabeltrainer'||!Array.isArray(o.custom)){info.textContent='Das ist keine gültige Sicherung.';return;}
         if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Wirklich ersetzen?';info.textContent='Der aktuelle Lernstand wird ersetzt.';return;}
         S=mkState(o);
-        save();toast('Wiederhergestellt');tab='start';renderTab(false);
+        S.set.bk=Date.now();save();toast('Wiederhergestellt');tab='start';renderTab(false);
       })),info),
     h('section',{class:'panel'},h('h2',{text:'Zurücksetzen'}),
       h('p',{class:'muted',style:'margin:0 0 12px',text:'Setzt Lernstand und Punkte zurück. Eigene Vokabeln bleiben.'}),
@@ -1145,7 +1195,7 @@ function incomingPanel(){
         btn('Ersetzen','',function(){
           var o=inc.data;
           S=mkState(o);
-          save();toast('Lernstand wiederhergestellt');tab='start';done();
+          S.set.bk=Date.now();save();toast('Lernstand wiederhergestellt');tab='start';done();
         }),btn('Ignorieren','ghost',done)));
   }
   return p;

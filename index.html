@@ -740,7 +740,7 @@ function drawCard(st){
     fd?spk(v.fr):null);
   if(sess.revealed){
     card.append(h('div',{class:'rule'}),h('div',{class:'word'+(!fd?gClass(v):''),text:back}));
-    if(!fd){card.append(gBadge(v));card.append(spk(v.fr));}
+    if(!fd){add(card,gBadge(v));add(card,spk(v.fr));}
     if(v.ph)card.append(h('div',{class:'ph ipa',text:v.ph}));
     if(v.ex)card.append(h('div',{class:'ex',text:v.ex}));
     if(v.hint)card.append(h('div',{class:'hint',text:v.hint}));
